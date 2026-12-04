@@ -544,12 +544,12 @@
 
   /* ---------- 다운로드 창(모달) ---------- */
   body.modal-open { overflow: hidden; }
-  #themeModal {
+  #themeModal, #peachModal {
     position: fixed; inset: 0; z-index: 9000;
     display: flex; align-items: center; justify-content: center;
     padding: calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));
   }
-  #themeModal[hidden] { display: none; }
+  #themeModal[hidden], #peachModal[hidden] { display: none; }
   .modal-backdrop { position: absolute; inset: 0; background: rgba(26,16,19,0.55); }
   .modal-card {
     position: relative; width: 100%; max-width: 420px; max-height: 92vh;
@@ -671,6 +671,40 @@
     <p class="theme-hint"><b>‹ ›</b> 버튼이나 <b>좌우로 쓸어 넘기기</b>로 한 장씩 볼 수 있어요. <b>💬 총총체리 오픈채팅방에서 테마 받기</b>를 누르면 오픈채팅방에서 테마 파일을 받을 수 있어요.</p>
   </div>
 
+  <!-- 🍑 피치베리 테마 -->
+  <div class="card theme-hero">
+    <div class="theme-head">
+      <div class="theme-eyebrow">KAKAOTALK THEME</div>
+      <h2>🍑 피치베리 카톡 테마 <span class="theme-ver">v9.4.5</span></h2>
+      <p>폭신한 크림 피치 배경 · 베이비 핑크 하트 말풍선 · 복숭아와 체리 캐릭터. 아이폰 카카오톡에 바로 적용해요.</p>
+    </div>
+    <div class="theme-slider" id="peachSlider" role="region" aria-roledescription="carousel" aria-label="피치베리 카톡 테마 미리보기 3장">
+      <div class="theme-viewport" id="peachViewport">
+        <div class="theme-slides" id="peachSlides">
+          <figure class="theme-slide" data-ratio="1014 / 2195" data-label="1. 친구 목록 · 하단 탭">
+            <img src="./peach-slide-1.webp" alt="피치베리 테마 친구 목록 화면" width="1014" height="2195" draggable="false">
+          </figure>
+          <figure class="theme-slide" data-ratio="1014 / 2195" data-label="2. 채팅방 · 말풍선">
+            <img src="./peach-slide-2.webp" alt="피치베리 테마 채팅방 말풍선 화면" width="1014" height="2195" loading="lazy" draggable="false">
+          </figure>
+          <figure class="theme-slide" data-ratio="1014 / 2195" data-label="3. 암호 잠금화면 · 키패드">
+            <img src="./peach-slide-3.webp" alt="피치베리 테마 암호 잠금화면" width="1014" height="2195" loading="lazy" draggable="false">
+          </figure>
+        </div>
+        <button type="button" class="slider-arrow prev" id="peachPrev" aria-label="이전 이미지">‹</button>
+        <button type="button" class="slider-arrow next" id="peachNext" aria-label="다음 이미지">›</button>
+      </div>
+      <div class="slider-bar">
+        <span class="slider-dots" id="peachDots"></span>
+        <span class="slider-count" id="peachCount">1 / 3</span>
+      </div>
+      <p class="slider-caption" id="peachCaption">1. 친구 목록 · 하단 탭</p>
+    </div>
+    <button type="button" class="theme-open" id="peachOpenBtn">🖼 세 장 한 번에 보기 (전체 미리보기)</button>
+    <a class="theme-share" href="https://open.kakao.com/o/sRpQwQZi" target="_blank" rel="noopener noreferrer">💬 총총체리 오픈채팅방에서 테마 받기</a>
+    <p class="theme-hint"><b>‹ ›</b> 버튼이나 <b>좌우로 쓸어 넘기기</b>로 한 장씩 볼 수 있어요. <b>💬 총총체리 오픈채팅방에서 테마 받기</b>를 누르면 오픈채팅방에서 테마 파일을 받을 수 있어요.</p>
+  </div>
+
   <div id="themeModal" hidden role="dialog" aria-modal="true" aria-labelledby="themeModalTitle">
     <div class="modal-backdrop" id="themeModalBackdrop"></div>
     <div class="modal-card">
@@ -681,6 +715,24 @@
       </div>
       <div class="file-row">
         <span class="file-name">총총체리-카톡테마.ktheme</span>
+        <span class="file-size">1.4MB</span>
+      </div>
+      <a class="theme-share" href="https://open.kakao.com/o/sRpQwQZi" target="_blank" rel="noopener noreferrer">💬 총총체리 오픈채팅방에서 테마 받기</a>
+      <p class="modal-hint">아이폰: 오픈채팅방에서 받은 테마 파일을 눌러 <b>카카오톡으로 열기</b>를 고르면 테마가 추가돼요. (카카오톡 &gt; 더보기 &gt; 테마에서 적용)</p>
+      <p class="modal-copy">© 총총체리 · 본 폰트 및 테마의 저작권은 총총체리에게 있으며, 무단 복제·재배포·2차 공유를 금지합니다.<br>※ 본 사이트는 정식 출시 전 테스트 공간이며, 완성본 판매가 시작되는 순간 잠깁니다.</p>
+    </div>
+  </div>
+
+  <div id="peachModal" hidden role="dialog" aria-modal="true" aria-labelledby="peachModalTitle">
+    <div class="modal-backdrop" id="peachModalBackdrop"></div>
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="peachModalClose" aria-label="닫기">✕</button>
+      <h3 id="peachModalTitle">🍑 피치베리 카톡 테마 <span class="theme-ver">v9.4.5</span></h3>
+      <div class="modal-preview">
+        <img src="./peach-preview.webp" alt="피치베리 카톡 테마 미리보기 이미지" width="1500" height="1436">
+      </div>
+      <div class="file-row">
+        <span class="file-name">피치베리-카톡테마.ktheme</span>
         <span class="file-size">1.4MB</span>
       </div>
       <a class="theme-share" href="https://open.kakao.com/o/sRpQwQZi" target="_blank" rel="noopener noreferrer">💬 총총체리 오픈채팅방에서 테마 받기</a>
@@ -1096,143 +1148,151 @@ toggleChars.onclick = () => {
   toggleChars.textContent = open ? `📖 ${n}자 목록 접기` : '📖 입력 가능한 글자 펼치기 (누르면 추가)';
 };
 
-// 🍒 카톡 테마 다운로드 창(모달)
+// 🍒🍑 카톡 테마 다운로드 창(모달) — 총총체리 · 피치베리 공용
 (function () {
-  const modal = document.getElementById('themeModal');
-  const openBtn = document.getElementById('themeOpenBtn');
-  const thumbBtn = document.getElementById('themeThumbBtn');
-  const closeBtn = document.getElementById('themeModalClose');
-  const backdrop = document.getElementById('themeModalBackdrop');
-  if (!modal || !closeBtn) return;
+  [
+    { id: 'themeModal', open: 'themeOpenBtn', close: 'themeModalClose', backdrop: 'themeModalBackdrop' },
+    { id: 'peachModal', open: 'peachOpenBtn', close: 'peachModalClose', backdrop: 'peachModalBackdrop' }
+  ].forEach(function (cfg) {
+    const modal = document.getElementById(cfg.id);
+    const openBtn = document.getElementById(cfg.open);
+    const closeBtn = document.getElementById(cfg.close);
+    const backdrop = document.getElementById(cfg.backdrop);
+    if (!modal || !closeBtn) return;
 
-  let lastFocus = null;
-  function openModal() {
-    lastFocus = document.activeElement;
-    modal.hidden = false;
-    document.body.classList.add('modal-open');
-    closeBtn.focus();
-  }
-  function closeModal() {
-    modal.hidden = true;
-    document.body.classList.remove('modal-open');
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
-  }
+    let lastFocus = null;
+    function openModal() {
+      lastFocus = document.activeElement;
+      modal.hidden = false;
+      document.body.classList.add('modal-open');
+      closeBtn.focus();
+    }
+    function closeModal() {
+      modal.hidden = true;
+      document.body.classList.remove('modal-open');
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
 
-  if (openBtn) openBtn.addEventListener('click', openModal);
-  if (thumbBtn) thumbBtn.addEventListener('click', openModal);
-  closeBtn.addEventListener('click', closeModal);
-  backdrop.addEventListener('click', closeModal);
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !modal.hidden) closeModal();
+    if (openBtn) openBtn.addEventListener('click', openModal);
+    closeBtn.addEventListener('click', closeModal);
+    if (backdrop) backdrop.addEventListener('click', closeModal);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.hidden) closeModal();
+    });
   });
 })();
 
-// 🍒 테마 미리보기 슬라이드 (한 장씩 넘기기)
+// 🍒🍑 테마 미리보기 슬라이드 (한 장씩 넘기기) — 총총체리 · 피치베리 공용
 (function () {
-  const slider = document.getElementById('themeSlider');
-  if (!slider) return;
-  const viewport = document.getElementById('themeViewport');
-  const track = document.getElementById('themeSlides');
-  const slides = Array.from(track.querySelectorAll('.theme-slide'));
-  const prevBtn = document.getElementById('themePrev');
-  const nextBtn = document.getElementById('themeNext');
-  const dotsWrap = document.getElementById('themeDots');
-  const countEl = document.getElementById('themeCount');
-  const capEl = document.getElementById('themeCaption');
-  const labels = slides.map(f => f.dataset.label || '');
-  let idx = 0, dragging = false, startX = 0, startY = 0, dx = 0, decided = false, horizontal = false;
+  function setupThemeSlider(p, name) {
 
-  slides.forEach((f, k) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'slider-dot' + (k === 0 ? ' on' : '');
-    b.setAttribute('aria-label', (k + 1) + '번째 이미지 보기');
-    b.addEventListener('click', () => go(k));
-    dotsWrap.appendChild(b);
-  });
-  const dots = Array.from(dotsWrap.children);
+    const slider = document.getElementById(p + 'Slider');
+    if (!slider) return;
+    const viewport = document.getElementById(p + 'Viewport');
+    const track = document.getElementById(p + 'Slides');
+    const slides = Array.from(track.querySelectorAll('.theme-slide'));
+    const prevBtn = document.getElementById(p + 'Prev');
+    const nextBtn = document.getElementById(p + 'Next');
+    const dotsWrap = document.getElementById(p + 'Dots');
+    const countEl = document.getElementById(p + 'Count');
+    const capEl = document.getElementById(p + 'Caption');
+    const labels = slides.map(f => f.dataset.label || '');
+    let idx = 0, dragging = false, startX = 0, startY = 0, dx = 0, decided = false, horizontal = false;
 
-  function render(animate) {
-    track.style.transition = animate === false ? 'none' : '';
-    track.style.transform = 'translateX(' + (-idx * 100) + '%)';
-    viewport.style.aspectRatio = slides[idx].dataset.ratio || '1038 / 2210';
-    countEl.textContent = (idx + 1) + ' / ' + slides.length;
-    capEl.textContent = labels[idx];
-    dots.forEach((d, k) => d.classList.toggle('on', k === idx));
-    slider.setAttribute('aria-label', '총총체리 카톡 테마 미리보기 ' + (idx + 1) + ' / ' + slides.length);
-  }
-  function go(n) {
-    idx = (n + slides.length) % slides.length;
-    render(true);
-  }
-  prevBtn.addEventListener('click', () => go(idx - 1));
-  nextBtn.addEventListener('click', () => go(idx + 1));
-  viewport.setAttribute('tabindex', '0');
-  viewport.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); }
-    if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1); }
-  });
+    slides.forEach((f, k) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'slider-dot' + (k === 0 ? ' on' : '');
+      b.setAttribute('aria-label', (k + 1) + '번째 이미지 보기');
+      b.addEventListener('click', () => go(k));
+      dotsWrap.appendChild(b);
+    });
+    const dots = Array.from(dotsWrap.children);
 
-  // 터치 스와이프
-  viewport.addEventListener('touchstart', (e) => {
-    if (e.touches.length !== 1) return;
-    dragging = true; decided = false; horizontal = false;
-    startX = e.touches[0].clientX; startY = e.touches[0].clientY; dx = 0;
-    track.style.transition = 'none';
-  }, { passive: true });
-  viewport.addEventListener('touchmove', (e) => {
-    if (!dragging || e.touches.length !== 1) return;
-    const mx = e.touches[0].clientX - startX, my = e.touches[0].clientY - startY;
-    if (!decided) {
-      if (Math.abs(mx) < 6 && Math.abs(my) < 6) return;
-      decided = true; horizontal = Math.abs(mx) > Math.abs(my);
-      if (!horizontal) { dragging = false; track.style.transition = ''; return; }
+    function render(animate) {
+      track.style.transition = animate === false ? 'none' : '';
+      track.style.transform = 'translateX(' + (-idx * 100) + '%)';
+      viewport.style.aspectRatio = slides[idx].dataset.ratio || '1038 / 2210';
+      countEl.textContent = (idx + 1) + ' / ' + slides.length;
+      capEl.textContent = labels[idx];
+      dots.forEach((d, k) => d.classList.toggle('on', k === idx));
+      slider.setAttribute('aria-label', name + ' 카톡 테마 미리보기 ' + (idx + 1) + ' / ' + slides.length);
     }
-    if (!horizontal) return;
-    dx = mx;
-    track.style.transform = 'translateX(calc(' + (-idx * 100) + '% + ' + dx + 'px))';
-  }, { passive: true });
-  function endSwipe() {
-    if (!dragging) return;
-    dragging = false;
-    const w = viewport.clientWidth || 1;
-    const th = Math.max(26, Math.min(80, w * 0.16));
-    track.style.transition = '';
-    if (dx < -th) go(idx + 1);
-    else if (dx > th) go(idx - 1);
-    else render(true);
-    dx = 0;
+    function go(n) {
+      idx = (n + slides.length) % slides.length;
+      render(true);
+    }
+    prevBtn.addEventListener('click', () => go(idx - 1));
+    nextBtn.addEventListener('click', () => go(idx + 1));
+    viewport.setAttribute('tabindex', '0');
+    viewport.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1); }
+    });
+
+    // 터치 스와이프
+    viewport.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) return;
+      dragging = true; decided = false; horizontal = false;
+      startX = e.touches[0].clientX; startY = e.touches[0].clientY; dx = 0;
+      track.style.transition = 'none';
+    }, { passive: true });
+    viewport.addEventListener('touchmove', (e) => {
+      if (!dragging || e.touches.length !== 1) return;
+      const mx = e.touches[0].clientX - startX, my = e.touches[0].clientY - startY;
+      if (!decided) {
+        if (Math.abs(mx) < 6 && Math.abs(my) < 6) return;
+        decided = true; horizontal = Math.abs(mx) > Math.abs(my);
+        if (!horizontal) { dragging = false; track.style.transition = ''; return; }
+      }
+      if (!horizontal) return;
+      dx = mx;
+      track.style.transform = 'translateX(calc(' + (-idx * 100) + '% + ' + dx + 'px))';
+    }, { passive: true });
+    function endSwipe() {
+      if (!dragging) return;
+      dragging = false;
+      const w = viewport.clientWidth || 1;
+      const th = Math.max(26, Math.min(80, w * 0.16));
+      track.style.transition = '';
+      if (dx < -th) go(idx + 1);
+      else if (dx > th) go(idx - 1);
+      else render(true);
+      dx = 0;
+    }
+    viewport.addEventListener('touchend', endSwipe);
+    viewport.addEventListener('touchcancel', endSwipe);
+
+    // 마우스 드래그 (데스크톱)
+    let mouseDown = false;
+    viewport.addEventListener('mousedown', (e) => {
+      if (e.button !== 0) return;
+      mouseDown = true; startX = e.clientX; dx = 0;
+      track.style.transition = 'none';
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (!mouseDown) return;
+      dx = e.clientX - startX;
+      if (Math.abs(dx) > 3) viewport.classList.add('dragging');
+      track.style.transform = 'translateX(calc(' + (-idx * 100) + '% + ' + dx + 'px))';
+    });
+    window.addEventListener('mouseup', () => {
+      if (!mouseDown) return;
+      mouseDown = false;
+      viewport.classList.remove('dragging');
+      const w = viewport.clientWidth || 1;
+      const th = Math.max(26, Math.min(80, w * 0.16));
+      track.style.transition = '';
+      if (dx < -th) go(idx + 1);
+      else if (dx > th) go(idx - 1);
+      else render(true);
+      dx = 0;
+    });
+
+    render(false);
   }
-  viewport.addEventListener('touchend', endSwipe);
-  viewport.addEventListener('touchcancel', endSwipe);
-
-  // 마우스 드래그 (데스크톱)
-  let mouseDown = false;
-  viewport.addEventListener('mousedown', (e) => {
-    if (e.button !== 0) return;
-    mouseDown = true; startX = e.clientX; dx = 0;
-    track.style.transition = 'none';
-  });
-  window.addEventListener('mousemove', (e) => {
-    if (!mouseDown) return;
-    dx = e.clientX - startX;
-    if (Math.abs(dx) > 3) viewport.classList.add('dragging');
-    track.style.transform = 'translateX(calc(' + (-idx * 100) + '% + ' + dx + 'px))';
-  });
-  window.addEventListener('mouseup', () => {
-    if (!mouseDown) return;
-    mouseDown = false;
-    viewport.classList.remove('dragging');
-    const w = viewport.clientWidth || 1;
-    const th = Math.max(26, Math.min(80, w * 0.16));
-    track.style.transition = '';
-    if (dx < -th) go(idx + 1);
-    else if (dx > th) go(idx - 1);
-    else render(true);
-    dx = 0;
-  });
-
-  render(false);
+  setupThemeSlider('theme', '총총체리');
+  setupThemeSlider('peach', '피치베리');
 })();
 
 // make sure the cherry font is really there before showing "all covered"
