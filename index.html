@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <link rel="icon" type="image/png" href="/icon-font-180.png?v=5">
+  <link rel="apple-touch-icon" href="/icon-font-180.png?v=5">
+  <meta name="apple-mobile-web-app-title" content="총총체리">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>총총체리</title>
+  <meta name="description" content="총총체리체 · 총총체리버블체 손글씨 폰트 & 크림베이지 카톡 테마">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="총총체리">
+  <meta property="og:title" content="총총체리">
+  <meta property="og:description" content="총총체리체 · 총총체리버블체 손글씨 폰트 & 크림베이지 카톡 테마">
+  <meta property="og:image" content="https://lululala9228-cmyk.github.io/og-image.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="총총체리 브랜드 로고">
+  <meta property="og:url" content="https://lululala9228-cmyk.github.io/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="총총체리">
+  <meta name="twitter:description" content="총총체리체 · 총총체리버블체 손글씨 폰트 & 크림베이지 카톡 테마">
+  <meta name="twitter:image" content="https://lululala9228-cmyk.github.io/og-image.png?v=2">
+<style>
+  /* 손글씨 폰트는 비밀번호로 잠금 해제 후 JS에서 복호화해 등록합니다 (@font-face 없음) */
+  :root {
+    --bg: #FAF8F4;
+    --card: #FFFFFF;
+    --ink: #1E1C1A;
+    --muted: #78736A;
+    --border: #E8E3D9;
+    --accent: #6C4CF6;
+    --accent-soft: #EFEBFD;
+  }
+  body.theme-white {
+    --bg: #F5F6F8;
+    --card: #FFFFFF;
+    --ink: #18181B;
+    --muted: #71717A;
+    --border: #E4E4E7;
+  }
+  body.theme-dark {
+    --bg: #141416;
+    --card: #1E1E22;
+    --ink: #F4F4F5;
+    --muted: #A1A1AA;
+    --border: #2E2E34;
+    --accent: #8B72FF;
+    --accent-soft: #292442;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    padding: 16px 16px calc(28px + env(safe-area-inset-bottom));
+    transition: background 0.2s, color 0.2s;
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 760px) {
+    .wrap {
+      grid-template-columns: 1.35fr 0.9fr;
+      align-items: start;
+    }
+  }
+  .header {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .title-box h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .header-sub {
+    flex: 1 1 100%;
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .count-badge {
+    font-size: 12px; font-weight: 600; color: var(--muted);
+    background: var(--card); border: 1px solid var(--border);
+    padding: 5px 10px; border-radius: 999px; white-space: nowrap;
+  }
+  .count-badge[hidden] { display: none !important; }
+  .admin-btn {
+    font-size: 12px; font-weight: 700; color: var(--muted);
+    background: var(--card); border: 1px solid var(--border);
+    padding: 7px 11px; border-radius: 999px; white-space: nowrap;
+    font-family: inherit; cursor: pointer; line-height: 1.2; min-height: 34px;
+    transition: transform .12s ease, background .12s ease;
+  }
+  .admin-btn:active { transform: scale(0.97); }
+  .lbl-short { display: none; }
+  /* 420px 이하: 헤더 한 줄 유지를 위해 두 버튼 이름만 짧게 */
+  @media (max-width: 420px) {
+    .header-right .lbl-full { display: none; }
+    .header-right .lbl-short { display: inline; }
+  }
+  #adminModal {
+    position: fixed; inset: 0; z-index: 9100;
+    display: flex; align-items: center; justify-content: center;
+    padding: calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));
+  }
+  #adminModal[hidden] { display: none; }
+  .admin-card { width: 100%; max-width: 340px; }
+  .admin-label { margin: 4px 2px 7px; font-size: 12.5px; color: var(--muted); }
+  .admin-input {
+    width: 100%; padding: 13px 14px; border-radius: 12px; border: 1px solid var(--border);
+    background: var(--bg); color: var(--ink); font-size: 16px; font-family: inherit;
+    letter-spacing: 3px; text-align: center;
+  }
+  .admin-input:focus { outline: 2px solid #E8395F; outline-offset: 1px; }
+  .admin-go {
+    width: 100%; margin-top: 10px; padding: 13px; border: none; border-radius: 12px;
+    background: linear-gradient(135deg, #F4526E, #E8395F); color: #fff;
+    font-size: 14.5px; font-weight: 700; font-family: inherit; cursor: pointer;
+  }
+  .admin-go:active { transform: scale(0.985); }
+  .admin-msg { margin: 9px 2px 0; min-height: 16px; font-size: 12px; color: #C2455C; text-align: center; }
+  .admin-msg:empty { display: none; }
+  .admin-stats { margin-top: 12px; padding: 14px; border-radius: 13px; background: var(--bg); border: 1px solid var(--border); }
+  .admin-stats[hidden] { display: none; }
+  .admin-stat { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 2px; }
+  .admin-stat + .admin-stat { border-top: 1px dashed var(--border); }
+  .admin-stat span:first-child { font-size: 13px; color: var(--muted); }
+  .admin-stat b { font-size: 19px; font-weight: 800; color: #C23A57; font-variant-numeric: tabular-nums; }
+  /* 폰트 전환 */
+  .font-switch-card { padding: 13px 14px 14px; }
+  .font-switch { display: flex; gap: 8px; }
+  .font-switch-btn {
+    flex: 1 1 0; min-height: 46px; padding: 11px 8px; border-radius: 12px;
+    border: 1.5px solid var(--border); background: var(--bg); color: var(--ink);
+    font-size: 13.5px; font-weight: 700; font-family: inherit; cursor: pointer;
+    line-height: 1.3; word-break: keep-all;
+    transition: transform .12s ease, background .12s ease, border-color .12s ease;
+  }
+  .font-switch-btn:active { transform: scale(0.98); }
+  .font-switch-btn.active { background: #FDEFF3; border-color: #E8899C; color: #B02A48; }
+  body.theme-dark .font-switch-btn.active { background: #3A2229; border-color: #A7556A; color: #FFB2C0; }
+  .font-switch-btn.loading { opacity: .7; }
+  @media (max-width: 430px) {
+    .font-switch { gap: 6px; }
+    .font-switch-btn { font-size: 12.5px; padding: 10px 4px; }
+  }
+  /* 홍보 카드 4장 */
+  .promo-card { padding: 14px 14px 12px; }
+  .promo-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 2px 10px; }
+  .promo-head h2 { margin: 0; font-size: 14px; font-weight: 700; }
+  .promo-head p { margin: 0; font-size: 11px; color: var(--muted); }
+  .promo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .promo-item {
+    padding: 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+    background: #fff; cursor: zoom-in; line-height: 0; font-size: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .promo-item img { width: 100%; height: auto; display: block; }
+  .promo-item:active { transform: scale(0.985); }
+  .promo-item:focus-visible { outline: 2px solid #E8395F; outline-offset: 2px; }
+  #promoModal {
+    position: fixed; inset: 0; z-index: 9200;
+    display: flex; align-items: center; justify-content: center;
+    padding: calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));
+  }
+  #promoModal[hidden] { display: none; }
+  .promo-modal-card { width: 100%; max-width: 460px; padding: 12px 12px 10px; text-align: center; }
+  .promo-modal-card img { width: 100%; height: auto; max-height: 74vh; object-fit: contain; border-radius: 12px; display: block; }
+  .promo-pager { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 10px 0 2px; font-size: 12px; color: var(--muted); }
+  .header-right { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; justify-content: flex-end; margin-left: auto; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 16px;
+  }
+  .preview-area {
+    width: 100%;
+    min-height: 76px;
+    border: none;
+    outline: none;
+    resize: vertical;
+    background: transparent;
+    color: var(--ink);
+    font-family: 'ChongchongCherry11172', 'Pretendard', sans-serif;
+    font-size: 21px;
+    line-height: 1.5;
+    letter-spacing: 0; font-kerning: none;
+    padding: 4px 0;
+  }
+  .preview-area::placeholder {
+    color: var(--muted);
+    opacity: 0.55;
+  }
+  .render-out {
+    min-height: 168px;
+    font-family: 'ChongchongCherry11172', 'Pretendard', sans-serif;
+    font-size: 40px;
+    line-height: 1.55;
+    letter-spacing: 0px;
+    font-kerning: none;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    padding: 2px 0 4px;
+  }
+  /* 배경 사진을 넣었을 때 */
+  .render-out.has-bg {
+    padding: 18px 20px;
+    border-radius: 14px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.08);
+    min-height: 208px;
+  }
+  .render-out.ink-white { color: #FFFFFF; text-shadow: 0 1px 4px rgba(0,0,0,0.45), 0 0 2px rgba(0,0,0,0.35); }
+  .render-out.ink-white .rp-empty { color: rgba(255,255,255,0.85); opacity: 1; }
+  .render-out.ink-black { color: #17151A; }
+  .bg-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .bg-row .chip { padding: 8px 12px; }
+  /* 영문(A-Z, a-z)은 자간 슬라이더와 무관하게 항상 0으로 고정 */
+  .render-out .en0 { letter-spacing: 0px; }
+  .rp-empty { color: var(--muted); opacity: 0.55; }
+  .render-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .render-label .en-note { color: var(--accent); font-weight: 600; }
+  .warn-line {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+    font-size: 12.5px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .warn-missing { color: #D97706; font-weight: 500; }
+  .controls { display: flex; flex-direction: column; gap: 14px; }
+  .seg-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .seg {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    background: var(--bg);
+    padding: 4px;
+    border-radius: 12px;
+  }
+  .seg.three { grid-template-columns: 1fr 1fr 1fr; }
+  .seg button {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 6px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .seg button.active {
+    background: var(--card);
+    color: var(--ink);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+    margin: 2px 0;
+  }
+  .presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 12.5px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .chip:active { transform: scale(0.97); }
+  .chars-toggle {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .char-grid {
+    display: none;
+    grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+    gap: 6px;
+    margin-top: 10px;
+    max-height: 220px;
+    overflow-y: auto;
+  }
+  .char-grid.open { display: grid; }
+  .char-btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--ink);
+    border-radius: 8px;
+    height: 38px;
+    font-size: 20px;
+    font-family: 'ChongchongCherry11172', sans-serif;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .char-btn:active { background: var(--accent-soft); }
+
+  .font-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .font-pill {
+    padding: 8px 12px; border: 1.5px solid var(--border); border-radius: 10px;
+    background: transparent; color: var(--muted); font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: all 0.15s;
+  }
+  .font-pill.active {
+    background: var(--accent-soft); border-color: var(--accent); color: var(--accent);
+  }
+  .font-pill.loading, .font-pill:disabled { opacity: 0.6; cursor: progress; }
+  .font-upload-btn {
+    padding: 8px 12px; border: 1.5px dashed var(--accent); border-radius: 10px;
+    background: transparent; color: var(--accent); font-size: 13px; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+  }
+  .font-upload-btn:hover { background: var(--accent-soft); }
+
+  /* ---------- 비밀번호 잠금 화면 ---------- */
+  body.locked .wrap { display: none !important; }
+  #lockScreen {
+    position: fixed; inset: 0; z-index: 9999;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', sans-serif;
+  }
+  #lockScreen.hidden { display: none; }
+  .lock-card {
+    width: 100%; max-width: 340px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 28px 22px 22px;
+    box-shadow: 0 18px 48px rgba(30,24,20,0.10);
+    text-align: center;
+  }
+  .lock-icon { font-size: 34px; line-height: 1; margin-bottom: 10px; }
+  .lock-card h2 { margin: 0 0 6px; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
+  .lock-card p { margin: 0 0 18px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+  #lockForm { display: flex; gap: 8px; }
+  #lockInput {
+    flex: 1; min-width: 0;
+    font-size: 17px; letter-spacing: 0.18em; text-align: center;
+    padding: 12px 14px;
+    border: 1px solid var(--border); border-radius: 12px;
+    background: var(--bg); color: var(--ink);
+    outline: none;
+    font-family: inherit;
+  }
+  #lockInput:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  #lockBtn {
+    padding: 12px 18px; border: none; border-radius: 12px;
+    background: var(--accent); color: #fff; font-size: 15px; font-weight: 700;
+    cursor: pointer; font-family: inherit; white-space: nowrap;
+  }
+  #lockBtn:disabled { opacity: 0.6; cursor: default; }
+  #lockMsg { min-height: 18px; margin-top: 12px; font-size: 13px; color: #D9485C; }
+  #lockMsg.ok { color: #2E9E6B; }
+
+  /* ---------- ✍️ 폰트 / 🍒 테마 카테고리 탭 ---------- */
+  .cat-tabs {
+    grid-column: 1 / -1;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5px;
+    padding: 5px; border-radius: 14px;
+    background: var(--bg); border: 1px solid var(--border);
+  }
+  body.theme-dark .cat-tabs { background: #17171A; }
+  .cat-tab {
+    border: none; background: transparent; color: var(--muted);
+    font-family: inherit; font-size: 14px; font-weight: 700;
+    padding: 11px 8px; border-radius: 10px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    transition: background 0.15s, color 0.15s;
+  }
+  .cat-tab.active { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,0.09); }
+  .cat-tab:active { transform: scale(0.99); }
+  .panel { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
+  .panel[hidden] { display: none !important; }
+  .site-copy {
+    border: 1px solid #F5CBD6; background: #FDEFF3; color: #7A2835;
+    font-family: inherit; font-size: 12px; font-weight: 700;
+    padding: 7px 11px; border-radius: 999px; cursor: pointer;
+    white-space: nowrap; line-height: 1.2; min-height: 34px;
+    transition: transform .12s ease, background .12s ease;
+  }
+  .site-copy:active { transform: scale(0.97); }
+  .site-copy.copied { color: #2E9E6B; border-color: #BFE6D2; background: #F0FBF5; }
+  body.theme-dark .site-copy { background: #33202A; border-color: #6B3A46; color: #FFB6C6; }
+  body.theme-dark .site-copy.copied { background: #16281F; border-color: #2C4A3B; color: #7FE0AE; }
+  @media (min-width: 760px) {
+    .panel.font-panel { grid-template-columns: 1.35fr 0.9fr; }
+    .panel.font-panel .font-switch-card { grid-column: 1 / -1; }
+  }
+
+  /* ---------- 🍒 총총체리 카톡 테마 ---------- */
+  .theme-hero {
+    border-color: #F6D9DE;
+    background: linear-gradient(135deg, #FFF8F7 0%, var(--card) 58%);
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  body.theme-dark .theme-hero { border-color: #4A2B33; background: linear-gradient(135deg, #2A2024 0%, var(--card) 60%); }
+  body.theme-white .theme-hero { background: var(--card); }
+  .theme-head h2 { margin: 3px 0 5px; font-size: 18px; font-weight: 700; letter-spacing: -0.02em; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .theme-eyebrow { font-size: 10.5px; font-weight: 800; letter-spacing: 0.1em; color: #E4566E; }
+  .theme-ver { font-size: 11.5px; font-weight: 700; color: #E8395F; background: #FDE9EC; padding: 2px 8px; border-radius: 999px; }
+  body.theme-dark .theme-ver { background: #3A2229; color: #FF9FB0; }
+  .theme-head p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+  /* ---------- 테마 미리보기 슬라이드 ---------- */
+  .theme-slider { border-radius: 16px; overflow: hidden; border: 1px solid #F3DCE0; background: #FDF3F0; }
+  body.theme-dark .theme-slider { border-color: #4A2B33; background: #241A1E; }
+  .theme-viewport {
+    position: relative; width: 100%; aspect-ratio: 1038 / 2210;
+    overflow: hidden; touch-action: pan-y; background: #FDF3F0; cursor: grab;
+  }
+  .theme-viewport.dragging { cursor: grabbing; }
+  body.theme-dark .theme-viewport { background: #241A1E; }
+  .theme-slides { display: flex; height: 100%; will-change: transform; transition: transform .32s cubic-bezier(.22,.61,.36,1); }
+  .theme-slide { flex: 0 0 100%; height: 100%; margin: 0; display: flex; align-items: center; justify-content: center; }
+  .theme-slide img { max-width: 100%; max-height: 100%; width: auto; height: auto; display: block; -webkit-user-drag: none; user-select: none; }
+  .slider-arrow {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 38px; height: 38px; border-radius: 50%; border: none;
+    background: rgba(255,255,255,.88); color: #C23A57; font-size: 24px; line-height: 1;
+    display: flex; align-items: center; justify-content: center; padding: 0 0 3px;
+    cursor: pointer; box-shadow: 0 3px 12px rgba(90,35,45,.18); font-family: inherit;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .slider-arrow:active { transform: translateY(-50%) scale(.93); }
+  .slider-arrow.prev { left: 8px; }
+  .slider-arrow.next { right: 8px; }
+  body.theme-dark .slider-arrow { background: rgba(66,46,54,.9); color: #FFB2C0; }
+  .slider-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 9px 13px 7px; background: #FFFDF8;
+  }
+  body.theme-dark .slider-bar { background: #241A1E; }
+  .slider-dots { display: flex; align-items: center; gap: 6px; }
+  .slider-dot {
+    width: 7px; height: 7px; padding: 0; border: none; border-radius: 999px;
+    background: #EBC3CB; cursor: pointer; transition: width .2s ease, background .2s ease;
+  }
+  .slider-dot.on { width: 19px; background: #E8395F; }
+  .slider-count { font-size: 11.5px; font-weight: 700; color: #C2455C; white-space: nowrap; }
+  .slider-caption {
+    margin: 0; padding: 0 13px 10px; background: #FFFDF8;
+    font-size: 11.5px; line-height: 1.5; color: var(--muted);
+  }
+  body.theme-dark .slider-caption { background: #241A1E; }
+  .theme-open {
+    display: block; width: 100%; margin-top: 2px; padding: 10px;
+    border-radius: 11px; border: 1px dashed var(--border); background: transparent;
+    color: var(--muted); font-size: 12px; font-family: inherit; cursor: pointer;
+  }
+  .theme-open:active { background: rgba(232,57,95,.06); }
+  @media (min-width: 720px) {
+    .theme-viewport { max-height: 84vh; }
+  }
+  /* 🍒 테마 탭 → 메인: 오픈채팅방에서 테마 받기 */
+  .theme-share {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    width: 100%; min-height: 52px; margin: 14px 0 0; padding: 15px 16px;
+    border: 1.5px solid #F0B8C5; border-radius: 14px; cursor: pointer; font-family: inherit;
+    text-decoration: none; text-align: center;
+    background: linear-gradient(135deg, #FADCE2, #F8CFD8); color: #7A2835;
+    font-size: 15px; font-weight: 700; line-height: 1.35; letter-spacing: -0.2px;
+    box-shadow: 0 6px 16px rgba(240,184,197,0.42);
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .theme-share:hover { box-shadow: 0 8px 20px rgba(240,184,197,0.55); }
+  .theme-share:active { transform: scale(0.985); }
+  .theme-share:focus-visible { outline: 2px solid #6C4CF6; outline-offset: 2px; }
+  .theme-share[disabled] { opacity: .65; cursor: default; }
+  /* 🍒 테마 탭 → 보조: 오픈채팅으로 이동 */
+  .theme-chat {
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    width: 100%; min-height: 46px; margin: 9px 0 0; padding: 12px 16px;
+    border-radius: 13px; background: #FFF8DE; color: #6A5410; border: 1px solid #F1E2AC;
+    font-size: 13.5px; font-weight: 700; line-height: 1.4; letter-spacing: -0.2px;
+    text-decoration: none; word-break: keep-all;
+    transition: transform .12s ease, background .12s ease;
+  }
+  .theme-chat { flex-wrap: wrap; }
+  .chat-sub { white-space: nowrap; }
+  .theme-chat:hover { background: #FFF3C4; }
+  .theme-chat:active { transform: scale(0.985); }
+  .theme-chat:focus-visible { outline: 2px solid #6C4CF6; outline-offset: 2px; }
+  body.theme-dark .theme-chat { background: #2B2617; border-color: #574C22; color: #F2E4A9; }
+  .theme-hint { margin: 12px 0 0; font-size: 12px; line-height: 1.6; color: var(--muted); text-align: center; }
+
+  /* ---------- 다운로드 창(모달) ---------- */
+  body.modal-open { overflow: hidden; }
+  #themeModal {
+    position: fixed; inset: 0; z-index: 9000;
+    display: flex; align-items: center; justify-content: center;
+    padding: calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));
+  }
+  #themeModal[hidden] { display: none; }
+  .modal-backdrop { position: absolute; inset: 0; background: rgba(26,16,19,0.55); }
+  .modal-card {
+    position: relative; width: 100%; max-width: 420px; max-height: 92vh;
+    overflow-y: auto; -webkit-overflow-scrolling: touch;
+    background: var(--card); color: var(--ink);
+    border-radius: 20px; padding: 18px 18px 20px;
+    box-shadow: 0 24px 60px rgba(20,10,14,0.30);
+  }
+  .modal-close {
+    position: absolute; top: 10px; right: 10px; width: 34px; height: 34px;
+    border-radius: 50%; border: none; background: var(--bg); color: var(--muted);
+    font-size: 15px; line-height: 1; cursor: pointer; font-family: inherit;
+  }
+  .modal-card h3 { margin: 2px 42px 12px 0; font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .modal-preview {
+    border-radius: 14px; overflow: hidden; border: 1px solid #F3DCE0;
+    background: #FDF3F0; max-height: 44vh; display: flex; align-items: flex-start; justify-content: center;
+  }
+  .modal-preview img { width: 100%; height: auto; display: block; }
+  .file-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 12px 1px 10px; font-size: 12.5px; }
+  .file-name { font-weight: 600; word-break: break-all; }
+  .file-size { color: var(--muted); white-space: nowrap; }
+  .dl-btn {
+    display: block; text-align: center; text-decoration: none;
+    padding: 14px 16px; border-radius: 13px;
+    background: linear-gradient(135deg, #F4526E, #E8395F); color: #fff;
+    font-size: 15px; font-weight: 700;
+    box-shadow: 0 8px 20px rgba(232,57,95,0.26);
+  }
+  .dl-btn:active { transform: scale(0.985); }
+  .modal-hint { margin: 11px 2px 0; font-size: 12px; line-height: 1.65; color: var(--muted); }
+  .modal-copy {
+    margin: 12px 2px 0; padding-top: 10px; border-top: 1px dashed var(--border);
+    font-size: 11px; line-height: 1.65; color: var(--muted); text-align: center;
+  }
+  .site-foot { grid-column: 1 / -1; margin: 2px 2px 6px; text-align: center; }
+  .site-foot p { margin: 0; font-size: 11.5px; line-height: 1.7; color: var(--muted); text-align: center; }
+  /* 하단 오픈채팅 문의 링크 (테마 탭 버튼보다 한 단계 차분하게) */
+  .foot-chat {
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    max-width: 100%; min-height: 44px; margin: 6px auto 12px; padding: 11px 16px;
+    border-radius: 12px; background: #FFF8DE; color: #6A5410; border: 1px solid #F1E2AC;
+    font-size: 12.5px; font-weight: 600; line-height: 1.4; letter-spacing: -0.2px;
+    text-decoration: none; word-break: keep-all;
+    transition: transform .12s ease, background .12s ease;
+  }
+  .foot-chat { flex-wrap: wrap; }
+  .foot-chat:hover { background: #FFF3C4; }
+  .foot-chat:active { transform: scale(0.98); }
+  .foot-chat:focus-visible { outline: 2px solid #6C4CF6; outline-offset: 2px; }
+  body.theme-dark .foot-chat { background: #2B2617; border-color: #574C22; color: #F2E4A9; }
+  .site-foot .foot-note { margin-top: 3px; font-size: 11px; color: #C2455C; font-weight: 600; }
+  body.theme-dark .site-foot .foot-note { color: #FF9FB0; }
+  .modal-hint b { color: var(--ink); }
+</style>
+</head>
+<body class="locked">
+<div id="lockScreen">
+  <div class="lock-card">
+    <div class="lock-icon">🔒</div>
+    <h2>총총체리</h2>
+    <p>비밀번호를 입력하면<br>내 손글씨 폰트가 열려요</p>
+    <form id="lockForm" autocomplete="off">
+      <input id="lockInput" type="password" inputmode="numeric" placeholder="비밀번호" aria-label="비밀번호" autocomplete="off">
+      <button id="lockBtn" type="submit">열기</button>
+    </form>
+    <div id="lockMsg" role="status" aria-live="polite"></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="header">
+    <div class="title-box">
+      <h1 style="display:flex;align-items:center;gap:10px;"><img src="/icon-font-180.png?v=5" style="width:36px;height:36px;border-radius:10px;box-shadow:0 2px 6px rgba(244,63,94,0.2);" alt="총총체리 아이콘">총총체리</h1>
+    </div>
+    <div class="header-right">
+      <button type="button" class="site-copy" id="copySiteBtn"><span class="lbl-full">🔗 사이트 주소 복사</span><span class="lbl-short">🔗 주소 복사</span></button>
+      <button type="button" class="admin-btn" id="adminBtn"><span class="lbl-full">⚙️ 관리자 페이지</span><span class="lbl-short">⚙️ 관리자</span></button>
+    </div>
+    <p class="header-sub">총총체리체 11,297자 · 모든 한글 조합 + 영문·숫자·문장부호</p>
+  </div>
+
+  <nav class="cat-tabs" role="tablist" aria-label="카테고리">
+    <button type="button" class="cat-tab active" id="tabFont" role="tab" aria-selected="true" aria-controls="panelFont">✍️ 폰트</button>
+    <button type="button" class="cat-tab" id="tabTheme" role="tab" aria-selected="false" aria-controls="panelTheme">🍒 테마</button>
+  </nav>
+
+  <section class="panel theme-panel" id="panelTheme" role="tabpanel" aria-labelledby="tabTheme" hidden>
+  <div class="card theme-hero">
+    <div class="theme-head">
+      <div class="theme-eyebrow">KAKAOTALK THEME</div>
+      <h2>🍒 총총체리 카톡 테마 <span class="theme-ver">v26.12.5</span></h2>
+      <p>크림 배경 · 매트 파스텔 체리 말풍선 · 키패드까지 한 번에. 아이폰 카카오톡에 바로 적용해요.</p>
+    </div>
+    <div class="theme-slider" id="themeSlider" role="region" aria-roledescription="carousel" aria-label="총총체리 카톡 테마 미리보기 3장">
+      <div class="theme-viewport" id="themeViewport">
+        <div class="theme-slides" id="themeSlides">
+          <figure class="theme-slide" data-ratio="1038 / 2210" data-label="1. 친구 목록 · 하단 탭">
+            <img src="/theme-slide-1.webp" alt="총총체리 테마 친구 목록 화면" width="1038" height="2210" draggable="false">
+          </figure>
+          <figure class="theme-slide" data-ratio="1038 / 2210" data-label="2. 채팅방 · 말풍선">
+            <img src="/theme-slide-2.webp" alt="총총체리 테마 채팅방 말풍선 화면" width="1038" height="2210" loading="lazy" draggable="false">
+          </figure>
+          <figure class="theme-slide" data-ratio="1038 / 2210" data-label="3. 암호 잠금화면 · 키패드">
+            <img src="/theme-slide-3.webp" alt="총총체리 테마 암호 잠금화면" width="1038" height="2210" loading="lazy" draggable="false">
+          </figure>
+        </div>
+        <button type="button" class="slider-arrow prev" id="themePrev" aria-label="이전 이미지">‹</button>
+        <button type="button" class="slider-arrow next" id="themeNext" aria-label="다음 이미지">›</button>
+      </div>
+      <div class="slider-bar">
+        <span class="slider-dots" id="themeDots"></span>
+        <span class="slider-count" id="themeCount">1 / 3</span>
+      </div>
+      <p class="slider-caption" id="themeCaption">1. 친구 목록 · 하단 탭</p>
+    </div>
+    <button type="button" class="theme-open" id="themeOpenBtn">🖼 세 장 한 번에 보기 (전체 미리보기)</button>
+    <a class="theme-share" href="https://open.kakao.com/o/sRpQwQZi" target="_blank" rel="noopener noreferrer">💬 총총체리 오픈채팅방에서 테마 받기</a>
+    <p class="theme-hint"><b>‹ ›</b> 버튼이나 <b>좌우로 쓸어 넘기기</b>로 한 장씩 볼 수 있어요. <b>💬 총총체리 오픈채팅방에서 테마 받기</b>를 누르면 오픈채팅방에서 테마 파일을 받을 수 있어요.</p>
+  </div>
+
+  <div id="themeModal" hidden role="dialog" aria-modal="true" aria-labelledby="themeModalTitle">
+    <div class="modal-backdrop" id="themeModalBackdrop"></div>
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="themeModalClose" aria-label="닫기">✕</button>
+      <h3 id="themeModalTitle">🍒 총총체리 카톡 테마 <span class="theme-ver">v26.12.5</span></h3>
+      <div class="modal-preview">
+        <img src="/theme-preview.webp" alt="총총체리 카톡 테마 미리보기 이미지" width="1500" height="1436">
+      </div>
+      <div class="file-row">
+        <span class="file-name">총총체리-카톡테마.ktheme</span>
+        <span class="file-size">1.4MB</span>
+      </div>
+      <a class="theme-share" href="https://open.kakao.com/o/sRpQwQZi" target="_blank" rel="noopener noreferrer">💬 총총체리 오픈채팅방에서 테마 받기</a>
+      <p class="modal-hint">아이폰: 오픈채팅방에서 받은 테마 파일을 눌러 <b>카카오톡으로 열기</b>를 고르면 테마가 추가돼요. (카카오톡 &gt; 더보기 &gt; 테마에서 적용)</p>
+      <p class="modal-copy">© 총총체리 · 본 폰트 및 테마의 저작권은 총총체리에게 있으며, 무단 복제·재배포·2차 공유를 금지합니다.<br>※ 본 사이트는 정식 출시 전 테스트 공간이며, 완성본 판매가 시작되는 순간 잠깁니다.</p>
+    </div>
+  </div>
+  </section>
+
+  <section class="panel font-panel" id="panelFont" role="tabpanel" aria-labelledby="tabFont">
+  <!-- 1) 폰트 선택 (총총체리체 / 총총체리버블체) -->
+  <div class="card font-switch-card">
+    <div class="seg-label"><span>폰트 선택</span><span>세 가지 손글씨</span></div>
+    <div class="font-switch" id="fontSwitch" role="group" aria-label="폰트 선택">
+      <button type="button" class="font-switch-btn active" data-fam="ChongchongCherry11172" aria-pressed="true">🍒 총총체리체</button>
+      <button type="button" class="font-switch-btn" data-fam="ChongchongBubble11172" aria-pressed="false">🫧 총총체리버블체</button>
+      <button type="button" class="font-switch-btn" data-fam="ChongchongShadow11172" aria-pressed="false" hidden>🌑 총총체리그림자체</button>
+    </div>
+  </div>
+
+  <!-- 2) 홍보 카드 4장 -->
+  <div class="card promo-card">
+    <div class="promo-head">
+      <h2 id="promoTitle">🍒 총총체리체 홍보 카드</h2>
+      <p>눌러서 크게 보기</p>
+    </div>
+    <div class="promo-grid" id="promoGrid">
+      <button type="button" class="promo-item" data-idx="0"><img src="/promo-1.webp" alt="총총체리체 홍보 카드 1" width="900" height="900"></button>
+      <button type="button" class="promo-item" data-idx="1"><img src="/promo-2.webp" alt="총총체리체 홍보 카드 2" width="900" height="900" loading="lazy"></button>
+      <button type="button" class="promo-item" data-idx="2"><img src="/promo-3.webp" alt="총총체리체 홍보 카드 3" width="900" height="900" loading="lazy"></button>
+      <button type="button" class="promo-item" data-idx="3"><img src="/promo-4.webp" alt="총총체리체 홍보 카드 4" width="900" height="900" loading="lazy"></button>
+    </div>
+  </div>
+
+  <!-- 3) 폰트 미리보기 -->
+  <div class="card">
+    <div class="render-label">
+      <span>폰트 미리보기</span>
+      <span>영문은 띄어쓰기까지 자간 <b class="en-note">0px</b> 고정</span>
+    </div>
+    <div id="renderOut" class="render-out" aria-live="polite"></div>
+    <div class="warn-line">
+      <span id="statusText">모두 손글씨 폰트로 표시 중이에요 ✨</span>
+      <button class="chip" id="clearBtn" type="button">지우기</button>
+    </div>
+  </div>
+
+  <div class="card controls">
+    <div>
+      <div class="seg-label"><span>여기에 직접 써 보기</span></div>
+      <textarea id="editor" class="preview-area" placeholder="여기에 원하는 글자를 써 보세요! (총총체리체 11,297자 모두 지원)">오늘도 좋은 하루 보내세요
+밥 먹고 커피 한 잔 하고 왔어요
+Hello, World! 0123456789</textarea>
+    </div>
+    <div>
+      <div class="seg-label"><span>글자 크기</span><span id="sizeVal">40px</span></div>
+      <input type="range" id="sizeRange" min="18" max="76" value="40">
+    </div>
+
+    <div>
+      <div class="seg-label"><span>자간 (글자 간격)</span><span id="trackVal">0px</span></div>
+      <input type="range" id="trackRange" min="-20" max="30" value="0" step="1">
+    </div>
+
+    <div>
+      <div class="seg-label"><span>배경 테마</span></div>
+      <div class="seg three">
+        <button type="button" class="active" data-theme="paper">따뜻한 종이</button>
+        <button type="button" data-theme="white">화이트</button>
+        <button type="button" data-theme="dark">다크</button>
+      </div>
+      <div class="bg-row">
+        <label class="font-upload-btn" title="배경 사진 넣기 (미리보기 박스에 깔려요)">
+          + 배경 추가
+          <input type="file" id="bgFileInput" accept="image/*" style="display:none;">
+        </label>
+        <button type="button" class="chip" id="bgClearBtn" hidden>배경 지우기</button>
+        <button type="button" class="chip" id="bgInkBtn" hidden>흰 글씨</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="seg-label"><span>추천 문구 눌러서 넣어보기</span></div>
+      <div class="presets">
+        <button type="button" class="chip preset-btn" data-text="오늘도 좋은 하루 보내세요">인사말</button>
+        <button type="button" class="chip preset-btn" data-text="봄이 오면 벚꽃이 피어요">계절</button>
+        <button type="button" class="chip preset-btn" data-text="밟다 읽다 삶 앉아 꽐라 읊조리다">겹받침 테스트</button>
+        <button type="button" class="chip preset-btn" data-text="가나다라마바사 아자차카타파하">가나다</button>
+        <button type="button" class="chip preset-btn" data-text="Hello, World! The quick brown fox">영문</button>
+        <button type="button" class="chip preset-btn" data-text="0123456789 12,500원 2026.12.03">숫자</button>
+        <button type="button" class="chip preset-btn" data-text="! ? . , ~ - _ ( ) / : ; ' &quot; + = % &amp; @ # *">문장부호</button>
+        <button type="button" class="chip preset-btn" data-text="밥 먹고 커피 한 잔 하고 왔어요">일상</button>
+      </div>
+    </div>
+
+    <div>
+      <button type="button" class="chars-toggle" id="toggleChars">📖 입력 가능한 글자 펼치기 (누르면 추가)</button>
+      <div class="char-grid" id="charGrid"></div>
+    </div>
+  </div>
+  </section>
+
+  <div id="adminModal" hidden role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="modal-backdrop" id="adminBackdrop"></div>
+    <div class="modal-card admin-card">
+      <button type="button" class="modal-close" id="adminClose" aria-label="닫기">✕</button>
+      <h3 id="adminTitle">⚙️ 관리자 페이지</h3>
+      <p class="admin-label">비밀번호를 입력하면 조회수 · 다운로드 수를 볼 수 있어요.</p>
+      <input class="admin-input" id="adminPin" type="password" inputmode="numeric" maxlength="8" placeholder="비밀번호" autocomplete="off" aria-label="관리자 비밀번호">
+      <button type="button" class="admin-go" id="adminGo">확인</button>
+      <p class="admin-msg" id="adminMsg" role="status" aria-live="polite"></p>
+      <div class="admin-stats" id="adminStats" hidden>
+        <div class="admin-stat"><span>👀 조회수</span><b id="adminVisits">-</b></div>
+        <div class="admin-stat"><span>⬇️ 테마 다운로드</span><b id="adminDownloads">-</b></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="promoModal" hidden role="dialog" aria-modal="true" aria-label="홍보 카드 크게 보기">
+    <div class="modal-backdrop" id="promoBackdrop"></div>
+    <div class="modal-card promo-modal-card">
+      <button type="button" class="modal-close" id="promoClose" aria-label="닫기">✕</button>
+      <img id="promoBig" src="/promo-1.webp" alt="총총체리 홍보 카드 크게 보기">
+      <div class="promo-pager">
+        <button type="button" class="chip" id="promoPrev">‹</button>
+        <span id="promoCount">1 / 4</span>
+        <button type="button" class="chip" id="promoNext">›</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-foot">
+    <p>© 총총체리 · 본 폰트 및 테마의 저작권은 총총체리에게 있으며, 무단 복제·재배포·2차 공유를 금지합니다.</p>
+    <p class="foot-note">※ 본 사이트는 정식 출시 전 테스트 공간이며, 완성본 판매가 시작되는 순간 잠깁니다.</p>
+  </footer>
+</div>
+
+<script>window.CHERRY_CHARS = ["$", "^", "!", "\"", "#", "%", "&", "'", "(", ")", "*", "+", ",", "-", ".", "/", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", ":", ";", "=", "?", "@", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", "_", "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z", "~", "가", "각", "간", "갇", "갈", "갉", "갊", "감", "갑", "값", "갓", "갔", "강", "갖", "갗", "같", "갚", "갛", "개", "객", "갠", "갤", "갬", "갭", "갯", "갰", "갱", "갸", "갹", "갼", "걀", "걋", "걍", "걔", "걘", "걜", "거", "걱", "건", "걷", "걸", "걺", "검", "겁", "것", "겄", "겅", "겆", "겉", "겊", "겋", "게", "겐", "겔", "겜", "겝", "겟", "겠", "겡", "겨", "격", "겪", "견", "겯", "결", "겸", "겹", "겻", "겼", "경", "곁", "계", "곈", "곌", "곕", "곗", "고", "곡", "곤", "곧", "골", "곪", "곬", "곯", "곰", "곱", "곳", "공", "곶", "과", "곽", "관", "괄", "괆", "괌", "괍", "괏", "광", "괘", "괜", "괠", "괩", "괬", "괭", "괴", "괵", "괸", "괼", "굄", "굅", "굇", "굉", "교", "굔", "굘", "굡", "굣", "구", "국", "군", "굳", "굴", "굵", "굶", "굻", "굼", "굽", "굿", "궁", "궂", "궈", "궉", "권", "궐", "궜", "궝", "궤", "궷", "귀", "귁", "귄", "귈", "귐", "귑", "귓", "규", "균", "귤", "그", "극", "근", "귿", "글", "긁", "금", "급", "긋", "긍", "긔", "기", "긱", "긴", "긷", "길", "긺", "김", "깁", "깃", "깅", "깆", "깊", "까", "깍", "깎", "깐", "깔", "깖", "깜", "깝", "깟", "깠", "깡", "깥", "깨", "깩", "깬", "깰", "깸", "깹", "깻", "깼", "깽", "꺄", "꺅", "꺌", "꺼", "꺽", "꺾", "껀", "껄", "껌", "껍", "껏", "껐", "껑", "께", "껙", "껜", "껨", "껫", "껭", "껴", "껸", "껼", "꼇", "꼈", "꼍", "꼐", "꼬", "꼭", "꼰", "꼲", "꼴", "꼼", "꼽", "꼿", "꽁", "꽂", "꽃", "꽈", "꽉", "꽐", "꽜", "꽝", "꽤", "꽥", "꽹", "꾀", "꾄", "꾈", "꾐", "꾑", "꾕", "꾜", "꾸", "꾹", "꾼", "꿀", "꿇", "꿈", "꿉", "꿋", "꿍", "꿎", "꿔", "꿜", "꿨", "꿩", "꿰", "꿱", "꿴", "꿸", "뀀", "뀁", "뀄", "뀌", "뀐", "뀔", "뀜", "뀝", "뀨", "끄", "끅", "끈", "끊", "끌", "끎", "끓", "끔", "끕", "끗", "끙", "끝", "끼", "끽", "낀", "낄", "낌", "낍", "낏", "낑", "나", "낙", "낚", "난", "낟", "날", "낡", "낢", "남", "납", "낫", "났", "낭", "낮", "낯", "낱", "낳", "내", "낵", "낸", "낼", "냄", "냅", "냇", "냈", "냉", "냐", "냑", "냔", "냘", "냠", "냥", "너", "넉", "넋", "넌", "널", "넒", "넓", "넘", "넙", "넛", "넜", "넝", "넣", "네", "넥", "넨", "넬", "넴", "넵", "넷", "넸", "넹", "녀", "녁", "년", "녈", "념", "녑", "녔", "녕", "녘", "녜", "녠", "노", "녹", "논", "놀", "놂", "놈", "놉", "놋", "농", "높", "놓", "놔", "놘", "놜", "놨", "뇌", "뇐", "뇔", "뇜", "뇝", "뇟", "뇨", "뇩", "뇬", "뇰", "뇹", "뇻", "뇽", "누", "눅", "눈", "눋", "눌", "눔", "눕", "눗", "눙", "눠", "눴", "눼", "뉘", "뉜", "뉠", "뉨", "뉩", "뉴", "뉵", "뉼", "늄", "늅", "늉", "느", "늑", "는", "늘", "늙", "늚", "늠", "늡", "늣", "능", "늦", "늪", "늬", "늰", "늴", "니", "닉", "닌", "닐", "닒", "님", "닙", "닛", "닝", "닢", "다", "닥", "닦", "단", "닫", "달", "닭", "닮", "닯", "닳", "담", "답", "닷", "닸", "당", "닺", "닻", "닿", "대", "댁", "댄", "댈", "댐", "댑", "댓", "댔", "댕", "댜", "더", "덕", "덖", "던", "덛", "덜", "덞", "덟", "덤", "덥", "덧", "덩", "덫", "덮", "데", "덱", "덴", "델", "뎀", "뎁", "뎃", "뎄", "뎅", "뎌", "뎐", "뎔", "뎠", "뎡", "뎨", "뎬", "도", "독", "돈", "돋", "돌", "돎", "돐", "돔", "돕", "돗", "동", "돛", "돝", "돠", "돤", "돨", "돼", "됐", "되", "된", "될", "됨", "됩", "됫", "됴", "두", "둑", "둔", "둘", "둠", "둡", "둣", "둥", "둬", "뒀", "뒈", "뒝", "뒤", "뒨", "뒬", "뒵", "뒷", "뒹", "듀", "듄", "듈", "듐", "듕", "드", "득", "든", "듣", "들", "듦", "듬", "듭", "듯", "등", "듸", "디", "딕", "딘", "딛", "딜", "딤", "딥", "딧", "딨", "딩", "딪", "따", "딱", "딴", "딸", "땀", "땁", "땃", "땄", "땅", "땋", "때", "땍", "땐", "땔", "땜", "땝", "땟", "땠", "땡", "떠", "떡", "떤", "떨", "떪", "떫", "떰", "떱", "떳", "떴", "떵", "떻", "떼", "떽", "뗀", "뗄", "뗌", "뗍", "뗏", "뗐", "뗑", "뗘", "뗬", "또", "똑", "똔", "똘", "똥", "똬", "똴", "뙈", "뙤", "뙨", "뚜", "뚝", "뚠", "뚤", "뚫", "뚬", "뚱", "뛔", "뛰", "뛴", "뛸", "뜀", "뜁", "뜅", "뜨", "뜩", "뜬", "뜯", "뜰", "뜸", "뜹", "뜻", "띄", "띈", "띌", "띔", "띕", "띠", "띤", "띨", "띰", "띱", "띳", "띵", "라", "락", "란", "랄", "람", "랍", "랏", "랐", "랑", "랒", "랖", "랗", "래", "랙", "랜", "랠", "램", "랩", "랫", "랬", "랭", "랴", "략", "랸", "럇", "량", "러", "럭", "런", "럴", "럼", "럽", "럿", "렀", "렁", "렇", "레", "렉", "렌", "렐", "렘", "렙", "렛", "렝", "려", "력", "련", "렬", "렴", "렵", "렷", "렸", "령", "례", "롄", "롑", "롓", "로", "록", "론", "롤", "롬", "롭", "롯", "롱", "롸", "롼", "뢍", "뢨", "뢰", "뢴", "뢸", "룀", "룁", "룃", "룅", "료", "룐", "룔", "룝", "룟", "룡", "루", "룩", "룬", "룰", "룸", "룹", "룻", "룽", "뤄", "뤘", "뤠", "뤼", "뤽", "륀", "륄", "륌", "륏", "륑", "류", "륙", "륜", "률", "륨", "륩", "륫", "륭", "르", "륵", "른", "를", "름", "릅", "릇", "릉", "릊", "릍", "릎", "리", "릭", "린", "릴", "림", "립", "릿", "링", "마", "막", "만", "많", "맏", "말", "맑", "맒", "맘", "맙", "맛", "망", "맞", "맡", "맣", "매", "맥", "맨", "맬", "맴", "맵", "맷", "맸", "맹", "맺", "먀", "먁", "먈", "먕", "머", "먹", "먼", "멀", "멂", "멈", "멉", "멋", "멍", "멎", "멓", "메", "멕", "멘", "멜", "멤", "멥", "멧", "멨", "멩", "며", "멱", "면", "멸", "몃", "몄", "명", "몇", "몌", "모", "목", "몫", "몬", "몰", "몲", "몸", "몹", "못", "몽", "뫄", "뫈", "뫘", "뫙", "뫼", "묀", "묄", "묍", "묏", "묑", "묘", "묜", "묠", "묩", "묫", "무", "묵", "묶", "문", "묻", "물", "묽", "묾", "뭄", "뭅", "뭇", "뭉", "뭍", "뭏", "뭐", "뭔", "뭘", "뭡", "뭣", "뭬", "뮈", "뮌", "뮐", "뮤", "뮨", "뮬", "뮴", "뮷", "므", "믄", "믈", "믐", "믓", "미", "믹", "민", "믿", "밀", "밂", "밈", "밉", "밋", "밌", "밍", "및", "밑", "바", "박", "밖", "밗", "반", "받", "발", "밝", "밞", "밟", "밤", "밥", "밧", "방", "밭", "배", "백", "밴", "밸", "뱀", "뱁", "뱃", "뱄", "뱅", "뱉", "뱌", "뱍", "뱐", "뱝", "버", "벅", "번", "벋", "벌", "벎", "범", "법", "벗", "벙", "벚", "베", "벡", "벤", "벧", "벨", "벰", "벱", "벳", "벴", "벵", "벼", "벽", "변", "별", "볍", "볏", "볐", "병", "볕", "볘", "볜", "보", "복", "볶", "본", "볼", "봄", "봅", "봇", "봉", "봐", "봔", "봤", "봬", "뵀", "뵈", "뵉", "뵌", "뵐", "뵘", "뵙", "뵤", "뵨", "부", "북", "분", "붇", "불", "붉", "붊", "붐", "붑", "붓", "붕", "붙", "붚", "붜", "붤", "붰", "붸", "뷔", "뷕", "뷘", "뷜", "뷩", "뷰", "뷴", "뷸", "븀", "븃", "븅", "브", "븍", "븐", "블", "븜", "븝", "븟", "비", "빅", "빈", "빌", "빎", "빔", "빕", "빗", "빙", "빚", "빛", "빠", "빡", "빤", "빨", "빪", "빰", "빱", "빳", "빴", "빵", "빻", "빼", "빽", "뺀", "뺄", "뺌", "뺍", "뺏", "뺐", "뺑", "뺘", "뺙", "뺨", "뻐", "뻑", "뻔", "뻗", "뻘", "뻠", "뻣", "뻤", "뻥", "뻬", "뼁", "뼈", "뼉", "뼘", "뼙", "뼛", "뼜", "뼝", "뽀", "뽁", "뽄", "뽈", "뽐", "뽑", "뽕", "뾔", "뾰", "뿅", "뿌", "뿍", "뿐", "뿔", "뿜", "뿟", "뿡", "쀼", "쁑", "쁘", "쁜", "쁠", "쁨", "쁩", "삐", "삑", "삔", "삘", "삠", "삡", "삣", "삥", "사", "삭", "삯", "산", "삳", "살", "삵", "삶", "삼", "삽", "삿", "샀", "상", "샅", "새", "색", "샌", "샐", "샘", "샙", "샛", "샜", "생", "샤", "샥", "샨", "샬", "샴", "샵", "샷", "샹", "섀", "섄", "섈", "섐", "섕", "서", "석", "섞", "섟", "선", "섣", "설", "섦", "섧", "섬", "섭", "섯", "섰", "성", "섶", "세", "섹", "센", "셀", "셈", "셉", "셋", "셌", "셍", "셔", "셕", "션", "셜", "셤", "셥", "셧", "셨", "셩", "셰", "셴", "셸", "솅", "소", "속", "솎", "손", "솔", "솖", "솜", "솝", "솟", "송", "솥", "솨", "솩", "솬", "솰", "솽", "쇄", "쇈", "쇌", "쇔", "쇗", "쇘", "쇠", "쇤", "쇨", "쇰", "쇱", "쇳", "쇼", "쇽", "숀", "숄", "숌", "숍", "숏", "숑", "수", "숙", "순", "숟", "술", "숨", "숩", "숫", "숭", "숯", "숱", "숲", "숴", "쉈", "쉐", "쉑", "쉔", "쉘", "쉠", "쉥", "쉬", "쉭", "쉰", "쉴", "쉼", "쉽", "쉿", "슁", "슈", "슉", "슐", "슘", "슛", "슝", "스", "슥", "슨", "슬", "슭", "슴", "습", "슷", "승", "시", "식", "신", "싣", "실", "싫", "심", "십", "싯", "싱", "싶", "싸", "싹", "싻", "싼", "쌀", "쌈", "쌉", "쌌", "쌍", "쌓", "쌔", "쌕", "쌘", "쌜", "쌤", "쌥", "쌨", "쌩", "썅", "써", "썩", "썬", "썰", "썲", "썸", "썹", "썼", "썽", "쎄", "쎈", "쎌", "쏀", "쏘", "쏙", "쏜", "쏟", "쏠", "쏢", "쏨", "쏩", "쏭", "쏴", "쏵", "쏸", "쐈", "쐐", "쐤", "쐬", "쐰", "쐴", "쐼", "쐽", "쑈", "쑤", "쑥", "쑨", "쑬", "쑴", "쑵", "쑹", "쒀", "쒔", "쒜", "쒸", "쒼", "쓩", "쓰", "쓱", "쓴", "쓸", "쓺", "쓿", "씀", "씁", "씌", "씐", "씔", "씜", "씨", "씩", "씬", "씰", "씸", "씹", "씻", "씽", "아", "악", "안", "앉", "않", "알", "앍", "앎", "앓", "암", "압", "앗", "았", "앙", "앝", "앞", "애", "액", "앤", "앨", "앰", "앱", "앳", "앴", "앵", "야", "약", "얀", "얄", "얇", "얌", "얍", "얏", "양", "얕", "얗", "얘", "얜", "얠", "얩", "어", "억", "언", "얹", "얻", "얼", "얽", "얾", "엄", "업", "없", "엇", "었", "엉", "엊", "엌", "엎", "에", "엑", "엔", "엘", "엠", "엡", "엣", "엥", "여", "역", "엮", "연", "열", "엶", "엷", "염", "엽", "엾", "엿", "였", "영", "옅", "옆", "옇", "예", "옌", "옐", "옘", "옙", "옛", "옜", "오", "옥", "온", "올", "옭", "옮", "옰", "옳", "옴", "옵", "옷", "옹", "옻", "와", "왁", "완", "왈", "왐", "왑", "왓", "왔", "왕", "왜", "왝", "왠", "왬", "왯", "왱", "외", "왹", "왼", "욀", "욈", "욉", "욋", "욍", "요", "욕", "욘", "욜", "욤", "욥", "욧", "용", "우", "욱", "운", "울", "욹", "욺", "움", "웁", "웃", "웅", "워", "웍", "원", "월", "웜", "웝", "웠", "웡", "웨", "웩", "웬", "웰", "웸", "웹", "웽", "위", "윅", "윈", "윌", "윔", "윕", "윗", "윙", "유", "육", "윤", "율", "윰", "윱", "윳", "융", "윷", "으", "윽", "은", "을", "읊", "음", "읍", "읏", "응", "읒", "읓", "읔", "읕", "읖", "읗", "의", "읜", "읠", "읨", "읫", "이", "익", "인", "일", "읽", "읾", "잃", "임", "입", "잇", "있", "잉", "잊", "잎", "자", "작", "잔", "잖", "잗", "잘", "잚", "잠", "잡", "잣", "잤", "장", "잦", "재", "잭", "잰", "잴", "잼", "잽", "잿", "쟀", "쟁", "쟈", "쟉", "쟌", "쟎", "쟐", "쟘", "쟝", "쟤", "쟨", "쟬", "저", "적", "전", "절", "젊", "점", "접", "젓", "정", "젖", "제", "젝", "젠", "젤", "젬", "젭", "젯", "젱", "져", "젼", "졀", "졈", "졉", "졌", "졍", "졔", "조", "족", "존", "졸", "졺", "좀", "좁", "좃", "종", "좆", "좇", "좋", "좌", "좍", "좔", "좝", "좟", "좡", "좨", "좼", "좽", "죄", "죈", "죌", "죔", "죕", "죗", "죙", "죠", "죡", "죤", "죵", "주", "죽", "준", "줄", "줅", "줆", "줌", "줍", "줏", "중", "줘", "줬", "줴", "쥐", "쥑", "쥔", "쥘", "쥠", "쥡", "쥣", "쥬", "쥰", "쥴", "쥼", "즈", "즉", "즌", "즐", "즘", "즙", "즛", "증", "지", "직", "진", "짇", "질", "짊", "짐", "집", "짓", "징", "짖", "짙", "짚", "짜", "짝", "짠", "짢", "짤", "짧", "짬", "짭", "짯", "짰", "짱", "째", "짹", "짼", "쨀", "쨈", "쨉", "쨋", "쨌", "쨍", "쨔", "쨘", "쨩", "쩌", "쩍", "쩐", "쩔", "쩜", "쩝", "쩟", "쩠", "쩡", "쩨", "쩽", "쪄", "쪘", "쪼", "쪽", "쫀", "쫄", "쫌", "쫍", "쫏", "쫑", "쫓", "쫘", "쫙", "쫠", "쫬", "쫴", "쬈", "쬐", "쬔", "쬘", "쬠", "쬡", "쭁", "쭈", "쭉", "쭌", "쭐", "쭘", "쭙", "쭝", "쭤", "쭸", "쭹", "쮜", "쮸", "쯔", "쯤", "쯧", "쯩", "찌", "찍", "찐", "찔", "찜", "찝", "찡", "찢", "찧", "차", "착", "찬", "찮", "찰", "참", "찹", "찻", "찼", "창", "찾", "채", "책", "챈", "챌", "챔", "챕", "챗", "챘", "챙", "챠", "챤", "챦", "챨", "챰", "챵", "처", "척", "천", "철", "첨", "첩", "첫", "첬", "청", "체", "첵", "첸", "첼", "쳄", "쳅", "쳇", "쳉", "쳐", "쳔", "쳤", "쳬", "쳰", "촁", "초", "촉", "촌", "촐", "촘", "촙", "촛", "총", "촤", "촨", "촬", "촹", "최", "쵠", "쵤", "쵬", "쵭", "쵯", "쵱", "쵸", "춈", "추", "축", "춘", "출", "춤", "춥", "춧", "충", "춰", "췄", "췌", "췐", "취", "췬", "췰", "췸", "췹", "췻", "췽", "츄", "츈", "츌", "츔", "츙", "츠", "측", "츤", "츨", "츰", "츱", "츳", "층", "치", "칙", "친", "칟", "칠", "칡", "침", "칩", "칫", "칭", "카", "칵", "칸", "칼", "캄", "캅", "캇", "캉", "캐", "캑", "캔", "캘", "캠", "캡", "캣", "캤", "캥", "캬", "캭", "컁", "커", "컥", "컨", "컫", "컬", "컴", "컵", "컷", "컸", "컹", "케", "켁", "켄", "켈", "켐", "켑", "켓", "켕", "켜", "켠", "켤", "켬", "켭", "켯", "켰", "켱", "켸", "코", "콕", "콘", "콜", "콤", "콥", "콧", "콩", "콰", "콱", "콴", "콸", "쾀", "쾅", "쾌", "쾡", "쾨", "쾰", "쿄", "쿠", "쿡", "쿤", "쿨", "쿰", "쿱", "쿳", "쿵", "쿼", "퀀", "퀄", "퀑", "퀘", "퀭", "퀴", "퀵", "퀸", "퀼", "큄", "큅", "큇", "큉", "큐", "큔", "큘", "큠", "크", "큭", "큰", "클", "큼", "큽", "킁", "키", "킥", "킨", "킬", "킴", "킵", "킷", "킹", "타", "탁", "탄", "탈", "탉", "탐", "탑", "탓", "탔", "탕", "태", "택", "탠", "탤", "탬", "탭", "탯", "탰", "탱", "탸", "턍", "터", "턱", "턴", "털", "턺", "텀", "텁", "텃", "텄", "텅", "테", "텍", "텐", "텔", "템", "텝", "텟", "텡", "텨", "텬", "텼", "톄", "톈", "토", "톡", "톤", "톨", "톰", "톱", "톳", "통", "톺", "톼", "퇀", "퇘", "퇴", "퇸", "툇", "툉", "툐", "투", "툭", "툰", "툴", "툼", "툽", "툿", "퉁", "퉈", "퉜", "퉤", "튀", "튁", "튄", "튈", "튐", "튑", "튕", "튜", "튠", "튤", "튬", "튱", "트", "특", "튼", "튿", "틀", "틂", "틈", "틉", "틋", "틔", "틘", "틜", "틤", "틥", "티", "틱", "틴", "틸", "팀", "팁", "팃", "팅", "파", "팍", "팎", "판", "팔", "팖", "팜", "팝", "팟", "팠", "팡", "팥", "패", "팩", "팬", "팰", "팸", "팹", "팻", "팼", "팽", "퍄", "퍅", "퍼", "퍽", "펀", "펄", "펌", "펍", "펏", "펐", "펑", "페", "펙", "펜", "펠", "펨", "펩", "펫", "펭", "펴", "편", "펼", "폄", "폅", "폈", "평", "폐", "폘", "폡", "폣", "포", "폭", "폰", "폴", "폼", "폽", "폿", "퐁", "퐈", "퐝", "푀", "푄", "표", "푠", "푤", "푭", "푯", "푸", "푹", "푼", "푿", "풀", "풂", "품", "풉", "풋", "풍", "풔", "풩", "퓌", "퓐", "퓔", "퓜", "퓟", "퓨", "퓬", "퓰", "퓸", "퓻", "퓽", "프", "픈", "플", "픔", "픕", "픗", "피", "픽", "핀", "필", "핌", "핍", "핏", "핑", "하", "학", "한", "할", "핥", "함", "합", "핫", "항", "해", "핵", "핸", "핼", "햄", "햅", "햇", "했", "행", "햐", "향", "허", "헉", "헌", "헐", "헒", "험", "헙", "헛", "헝", "헤", "헥", "헨", "헬", "헴", "헵", "헷", "헹", "혀", "혁", "현", "혈", "혐", "협", "혓", "혔", "형", "혜", "혠", "혤", "혭", "호", "혹", "혼", "홀", "홅", "홈", "홉", "홋", "홍", "홑", "화", "확", "환", "활", "홧", "황", "홰", "홱", "홴", "횃", "횅", "회", "획", "횐", "횔", "횝", "횟", "횡", "효", "횬", "횰", "횹", "횻", "후", "훅", "훈", "훌", "훑", "훔", "훗", "훙", "훠", "훤", "훨", "훰", "훵", "훼", "훽", "휀", "휄", "휑", "휘", "휙", "휜", "휠", "휨", "휩", "휫", "휭", "휴", "휵", "휸", "휼", "흄", "흇", "흉", "흐", "흑", "흔", "흖", "흗", "흘", "흙", "흠", "흡", "흣", "흥", "흩", "희", "흰", "흴", "흼", "흽", "힁", "히", "힉", "힌", "힐", "힘", "힙", "힛", "힝"];</script>
+<script>
+/* ⚙️ 관리자 페이지 비밀번호 — 여기만 바꾸면 됩니다 */
+const ADMIN_PIN = '9228';
+
+const editor = document.getElementById('editor');
+const statusText = document.getElementById('statusText');
+const sizeRange = document.getElementById('sizeRange');
+const sizeVal = document.getElementById('sizeVal');
+const trackRange = document.getElementById('trackRange');
+const trackVal = document.getElementById('trackVal');
+const charGrid = document.getElementById('charGrid');
+const toggleChars = document.getElementById('toggleChars');
+const renderOut = document.getElementById('renderOut');
+
+const charsAll = window.CHERRY_CHARS || [];
+const setAll = new Set(charsAll);
+let activeFont = 'ChongchongCherry11172';
+let gridFont = null;
+
+const FONT_META = {
+  ChongchongCherry11172: { label: '총총체리체 (11,297자)', short: '🍒 총총체리체', full: true },
+  ChongchongBubble11172: { label: '총총체리버블체 (11,172자)', short: '🫧 총총체리버블체', full: true },
+  ChongchongShadow11172: { label: '총총체리그림자체 (11,172자)', short: '🌑 총총체리그림자체', full: true }
+};
+function fontMeta(fam) { return FONT_META[fam] || { label: fam, short: fam, full: false }; }
+function coverageSet() {
+  // 두 폰트 모두 한글 11,172자 조합을 모두 담고 있어 빠진 글자 검사를 하지 않는다
+  const m = fontMeta(activeFont);
+  if (m.full) return { set: null, name: m.label };
+  return { set: setAll, name: '이 폰트' };
+}
+function gridChars() {
+  return charsAll;
+}
+
+// 미리보기: 영문이 들어간 구간(A-Z, a-z)은 띄어쓰기·문장부호까지 항상 자간 0,
+// 한글·한글 사이 숫자는 자간 슬라이더를 따른다.
+function escHtml(s) {
+  return s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+}
+function renderPreview() {
+  if (!renderOut) return;
+  const v = editor.value;
+  if (!v) {
+    renderOut.innerHTML = '<span class="rp-empty">여기에 쓴 글이 크게 보여요</span>';
+    return;
+  }
+  renderOut.innerHTML = v.split(/([\uAC00-\uD7A3]+)/).map((seg, i) => {
+    const html = escHtml(seg).replace(/\n/g, '<br>');
+    if (i % 2 === 1) return html;                       // 한글
+    return /[A-Za-z]/.test(seg) ? '<span class="en0">' + html + '</span>' : html;
+  }).join('');
+}
+
+function buildGrid(fontFamily) {
+  charGrid.innerHTML = '';
+  const frag = document.createDocumentFragment();
+  gridChars().forEach(ch => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'char-btn';
+    btn.textContent = ch;
+    btn.style.fontFamily = `'${fontFamily}', sans-serif`;
+    btn.onclick = () => {
+      editor.value += ch;
+      localStorage.setItem('tester_text', editor.value);
+      updateStatus();
+      renderPreview();
+      editor.focus();
+    };
+    frag.appendChild(btn);
+  });
+  charGrid.appendChild(frag);
+  gridFont = fontFamily;
+}
+
+function updateStatus() {
+  const cov = coverageSet();
+  if (!cov.set) {
+    statusText.className = '';
+    statusText.textContent = fontMeta(activeFont).label + '로 표시 중이에요 ✨';
+    return;
+  }
+  if (!cov.set.size) return;
+  const val = editor.value;
+  const missing = [];
+  for (const ch of val) {
+    if (ch.trim() && !cov.set.has(ch) && !missing.includes(ch)) {
+      missing.push(ch);
+    }
+  }
+  if (missing.length === 0) {
+    statusText.className = '';
+    statusText.textContent = '모두 손글씨 폰트로 표시 중이에요 ✨';
+  } else {
+    statusText.className = 'warn-missing';
+    const preview = missing.slice(0, 6).join(' ') + (missing.length > 6 ? ' 외' : '');
+    statusText.textContent = `${cov.name}에 없는 글자(${preview})는 기본 폰트로 떠요`;
+  }
+}
+
+editor.addEventListener('input', () => {
+  localStorage.setItem('tester_text', editor.value);
+  updateStatus();
+  renderPreview();
+});
+
+const savedText = localStorage.getItem('tester_text');
+if (savedText !== null) editor.value = savedText;
+
+sizeRange.addEventListener('input', () => {
+  renderOut.style.fontSize = sizeRange.value + 'px';
+  sizeVal.textContent = sizeRange.value + 'px';
+});
+
+trackRange.addEventListener('input', () => {
+  const val = parseFloat(trackRange.value);
+  // 슬라이더는 한글·숫자·문장부호에만 적용되고 영문은 .en0 규칙으로 0px 고정
+  renderOut.style.letterSpacing = val + 'px';
+  trackVal.textContent = val + 'px';
+});
+
+// 🍒 폰트 전환 (총총체리체 / 총총체리버블체)
+(function () {
+  const wrap = document.getElementById('fontSwitch');
+  if (!wrap) return;
+  const btns = Array.from(wrap.querySelectorAll('[data-fam]'));
+  let busy = false;
+
+  // 폰트별 첫 선택 시 복호화·등록 작업
+  const LOADERS = {
+    ChongchongBubble11172: {
+      ready: () => !!window.fontBubbleReady, load: () => window.__loadBubbleFont(),
+      busyLabel: '🫧 여는 중…', fail: '버블체를 열지 못했어요. 잠시 뒤 다시 눌러 주세요.'
+    },
+    ChongchongShadow11172: {
+      ready: () => !!window.fontShadowReady, load: () => window.__loadShadowFont(),
+      busyLabel: '🌑 여는 중…', fail: '그림자체를 열지 못했어요. 잠시 뒤 다시 눌러 주세요.'
+    }
+  };
+
+  async function pick(fam) {
+    if (busy) return;
+    const btn = btns.find(b => b.dataset.fam === fam);
+    const L = LOADERS[fam];
+    if (L && !L.ready()) {
+      busy = true;
+      btn.classList.add('loading');
+      const before = btn.textContent;
+      btn.textContent = L.busyLabel;
+      try {
+        await L.load();
+      } catch (e) {
+        btn.textContent = before;
+        btn.classList.remove('loading');
+        busy = false;
+        statusText.className = 'warn-missing';
+        statusText.textContent = L.fail;
+        return;
+      }
+      btn.textContent = before;
+      btn.classList.remove('loading');
+      busy = false;
+    }
+    btns.forEach(b => {
+      const on = b.dataset.fam === fam;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    activeFont = fam;
+    // 홍보 카드 4장도 고른 폰트에 맞춰 바뀐다
+    if (window.__setPromoSet) window.__setPromoSet(fam === 'ChongchongBubble11172' ? 'bubble' : 'cherry');
+    const stack = `'${fam}', 'Pretendard', sans-serif`;
+    editor.style.fontFamily = stack;
+    renderOut.style.fontFamily = stack;
+    if (charGrid.classList.contains('open')) buildGrid(fam);
+    updateStatus();
+    renderPreview();
+  }
+
+  btns.forEach(b => b.addEventListener('click', () => pick(b.dataset.fam)));
+})();
+
+// 배경 사진 넣기 / 지우기 / 글씨 색 (미리보기 박스)
+const bgFileInput = document.getElementById('bgFileInput');
+const bgClearBtn = document.getElementById('bgClearBtn');
+const bgInkBtn = document.getElementById('bgInkBtn');
+let bgInkIsWhite = false;
+
+function applyBgInk(white) {
+  bgInkIsWhite = white;
+  renderOut.classList.toggle('ink-white', white);
+  renderOut.classList.toggle('ink-black', !white);
+  renderOut.style.color = white ? '#FFFFFF' : '#17151A';
+  bgInkBtn.textContent = white ? '검정 글씨' : '흰 글씨';
+}
+function showBgTools() {
+  bgClearBtn.hidden = false;
+  bgInkBtn.hidden = false;
+}
+function setBgImage(url) {
+  renderOut.style.backgroundImage = 'url("' + url + '")';
+  renderOut.classList.add('has-bg');
+  // 사진이 어두우면 흰 글씨, 밝으면 검정 글씨로 먼저 맞춰 둔다
+  const probe = new Image();
+  probe.onload = () => {
+    let white = false;
+    try {
+      const c = document.createElement('canvas');
+      c.width = 32; c.height = 32;
+      const ctx = c.getContext('2d');
+      ctx.drawImage(probe, 0, 0, 32, 32);
+      const px = ctx.getImageData(0, 0, 32, 32).data;
+      let sum = 0;
+      for (let i = 0; i < px.length; i += 4) sum += 0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2];
+      white = (sum / (px.length / 4)) < 140;
+    } catch (e) { white = false; }
+    applyBgInk(white);
+  };
+  probe.onerror = () => applyBgInk(false);
+  probe.src = url;
+  applyBgInk(false);
+  showBgTools();
+}
+
+bgFileInput.addEventListener('change', () => {
+  const file = (bgFileInput.files || [])[0];
+  if (!file) return;
+  setBgImage(URL.createObjectURL(file));
+  bgFileInput.value = '';
+});
+
+bgClearBtn.addEventListener('click', () => {
+  renderOut.style.backgroundImage = '';
+  renderOut.style.color = '';
+  renderOut.classList.remove('has-bg', 'ink-white', 'ink-black');
+  bgClearBtn.hidden = true;
+  bgInkBtn.hidden = true;
+});
+
+bgInkBtn.addEventListener('click', () => applyBgInk(!bgInkIsWhite));
+
+document.querySelectorAll('[data-theme]').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('[data-theme]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.body.className = btn.dataset.theme === 'paper' ? '' : 'theme-' + btn.dataset.theme;
+  };
+});
+
+document.querySelectorAll('.preset-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    editor.value = btn.getAttribute('data-text');
+    localStorage.setItem('tester_text', editor.value);
+    updateStatus();
+    renderPreview();
+    editor.focus();
+    btn.style.transform = 'scale(0.95)';
+    setTimeout(() => btn.style.transform = '', 150);
+  });
+});
+
+document.getElementById('clearBtn').onclick = () => {
+  editor.value = '';
+  localStorage.setItem('tester_text', '');
+  updateStatus();
+  renderPreview();
+  editor.focus();
+};
+
+toggleChars.onclick = () => {
+  const open = charGrid.classList.toggle('open');
+  if (open && gridFont !== activeFont) buildGrid(activeFont);
+  const n = gridChars().length.toLocaleString('ko-KR');
+  toggleChars.textContent = open ? `📖 ${n}자 목록 접기` : '📖 입력 가능한 글자 펼치기 (누르면 추가)';
+};
+
+// 🍒 카톡 테마 다운로드 창(모달)
+(function () {
+  const modal = document.getElementById('themeModal');
+  const openBtn = document.getElementById('themeOpenBtn');
+  const thumbBtn = document.getElementById('themeThumbBtn');
+  const closeBtn = document.getElementById('themeModalClose');
+  const backdrop = document.getElementById('themeModalBackdrop');
+  if (!modal || !closeBtn) return;
+
+  let lastFocus = null;
+  function openModal() {
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add('modal-open');
+    closeBtn.focus();
+  }
+  function closeModal() {
+    modal.hidden = true;
+    document.body.classList.remove('modal-open');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  if (openBtn) openBtn.addEventListener('click', openModal);
+  if (thumbBtn) thumbBtn.addEventListener('click', openModal);
+  closeBtn.addEventListener('click', closeModal);
+  backdrop.addEventListener('click', closeModal);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal.hidden) closeModal();
+  });
+})();
+
+// 🍒 테마 미리보기 슬라이드 (한 장씩 넘기기)
+(function () {
+  const slider = document.getElementById('themeSlider');
+  if (!slider) return;
+  const viewport = document.getElementById('themeViewport');
+  const track = document.getElementById('themeSlides');
+  const slides = Array.from(track.querySelectorAll('.theme-slide'));
+  const prevBtn = document.getElementById('themePrev');
+  const nextBtn = document.getElementById('themeNext');
+  const dotsWrap = document.getElementById('themeDots');
+  const countEl = document.getElementById('themeCount');
+  const capEl = document.getElementById('themeCaption');
+  const labels = slides.map(f => f.dataset.label || '');
+  let idx = 0, dragging = false, startX = 0, startY = 0, dx = 0, decided = false, horizontal = false;
+
+  slides.forEach((f, k) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'slider-dot' + (k === 0 ? ' on' : '');
+    b.setAttribute('aria-label', (k + 1) + '번째 이미지 보기');
+    b.addEventListener('click', () => go(k));
+    dotsWrap.appendChild(b);
+  });
+  const dots = Array.from(dotsWrap.children);
+
+  function render(animate) {
+    track.style.transition = animate === false ? 'none' : '';
+    track.style.transform = 'translateX(' + (-idx * 100) + '%)';
+    viewport.style.aspectRatio = slides[idx].dataset.ratio || '1038 / 2210';
+    countEl.textContent = (idx + 1) + ' / ' + slides.length;
+    capEl.textContent = labels[idx];
+    dots.forEach((d, k) => d.classList.toggle('on', k === idx));
+    slider.setAttribute('aria-label', '총총체리 카톡 테마 미리보기 ' + (idx + 1) + ' / ' + slides.length);
+  }
+  function go(n) {
+    idx = (n + slides.length) % slides.length;
+    render(true);
+  }
+  prevBtn.addEventListener('click', () => go(idx - 1));
+  nextBtn.addEventListener('click', () => go(idx + 1));
+  viewport.setAttribute('tabindex', '0');
+  viewport.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1); }
+  });
+
+  // 터치 스와이프
+  viewport.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1) return;
+    dragging = true; decided = false; horizontal = false;
+    startX = e.touches[0].clientX; startY = e.touches[0].clientY; dx = 0;
+    track.style.transition = 'none';
+  }, { passive: true });
+  viewport.addEventListener('touchmove', (e) => {
+    if (!dragging || e.touches.length !== 1) return;
+    const mx = e.touches[0].clientX - startX, my = e.touches[0].clientY - startY;
+    if (!decided) {
+      if (Math.abs(mx) < 6 && Math.abs(my) < 6) return;
+      decided = true; horizontal = Math.abs(mx) > Math.abs(my);
+      if (!horizontal) { dragging = false; track.style.transition = ''; return; }
+    }
+    if (!horizontal) return;
+    dx = mx;
+    track.style.transform = 'translateX(calc(' + (-idx * 100) + '% + ' + dx + 'px))';
+  }, { passive: true });
+  function endSwipe() {
+    if (!dragging) return;
+    dragging = false;
+    const w = viewport.clientWidth || 1;
+    const th = Math.max(26, Math.min(80, w * 0.16));
+    track.style.transition = '';
+    if (dx < -th) go(idx + 1);
+    else if (dx > th) go(idx - 1);
+    else render(true);
+    dx = 0;
+  }
+  viewport.addEventListener('touchend', endSwipe);
+  viewport.addEventListener('touchcancel', endSwipe);
+
+  // 마우스 드래그 (데스크톱)
+  let mouseDown = false;
+  viewport.addEventListener('mousedown', (e) => {
+    if (e.button !== 0) return;
+    mouseDown = true; startX = e.clientX; dx = 0;
+    track.style.transition = 'none';
+  });
+  window.addEventListener('mousemove', (e) => {
+    if (!mouseDown) return;
+    dx = e.clientX - startX;
+    if (Math.abs(dx) > 3) viewport.classList.add('dragging');
+    track.style.transform = 'translateX(calc(' + (-idx * 100) + '% + ' + dx + 'px))';
+  });
+  window.addEventListener('mouseup', () => {
+    if (!mouseDown) return;
+    mouseDown = false;
+    viewport.classList.remove('dragging');
+    const w = viewport.clientWidth || 1;
+    const th = Math.max(26, Math.min(80, w * 0.16));
+    track.style.transition = '';
+    if (dx < -th) go(idx + 1);
+    else if (dx > th) go(idx - 1);
+    else render(true);
+    dx = 0;
+  });
+
+  render(false);
+})();
+
+// make sure the cherry font is really there before showing "all covered"
+if (document.fonts && document.fonts.load) {
+  document.fonts.load("40px ChongchongCherry11172").then(updateStatus).catch(() => {});
+}
+
+// 초기 상태 (글자 크기·자간·폰트·미리보기)
+renderOut.style.fontSize = sizeRange.value + 'px';
+renderOut.style.letterSpacing = trackRange.value + 'px';
+renderOut.style.fontFamily = "'ChongchongCherry11172', 'Pretendard', sans-serif";
+renderPreview();
+
+// ✍️ 폰트 / 🍒 테마 카테고리 탭
+(function () {
+  const tabs = { font: document.getElementById('tabFont'), theme: document.getElementById('tabTheme') };
+  const panels = { font: document.getElementById('panelFont'), theme: document.getElementById('panelTheme') };
+  if (!tabs.font || !tabs.theme || !panels.font || !panels.theme) return;
+  Object.keys(tabs).forEach(key => {
+    tabs[key].addEventListener('click', () => {
+      Object.keys(tabs).forEach(k => {
+        const on = k === key;
+        tabs[k].classList.toggle('active', on);
+        tabs[k].setAttribute('aria-selected', on ? 'true' : 'false');
+        panels[k].hidden = !on;
+      });
+      if (key === 'font') renderPreview();
+    });
+  });
+})();
+
+// 🔗 사이트 주소 복사
+(function () {
+  const SITE_URL = 'https://lululala9228-cmyk.github.io/';
+  const btn = document.getElementById('copySiteBtn');
+  if (!btn) return;
+  const idleHTML = btn.innerHTML;
+  let timer = null;
+  function fallbackCopy(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function done() {
+    btn.textContent = '복사했어요! ✓';
+    btn.classList.add('copied');
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      btn.innerHTML = idleHTML;
+      btn.classList.remove('copied');
+    }, 1600);
+  }
+  btn.addEventListener('click', async () => {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(SITE_URL);
+        done();
+        return;
+      }
+    } catch (e) { /* 아래 폴백으로 */ }
+    if (fallbackCopy(SITE_URL)) done();
+    else btn.textContent = SITE_URL;
+  });
+})();
+
+// 👀 조회수 · ⬇️ 다운로드 카운터 (abacus.jasoncameron.dev — CORS 허용 확인됨)
+(function () {
+  const BASE = 'https://abacus.jasoncameron.dev';
+  const NS = 'chongchongcherry';
+  const badge = document.getElementById('countBadge');
+  const state = { visits: null, downloads: null };
+
+  function fmt(n) { return n.toLocaleString('ko-KR'); }
+  function render() {
+    if (!badge) return;
+    if (state.visits === null && state.downloads === null) { badge.hidden = true; return; }
+    badge.hidden = false;
+    const v = state.visits === null ? '-' : fmt(state.visits);
+    const d = state.downloads === null ? '-' : fmt(state.downloads);
+    badge.textContent = '👀 조회수 ' + v + ' · ⬇️ 다운로드 ' + d;
+  }
+  async function hit(key, keepalive) {
+    const res = await fetch(BASE + '/hit/' + NS + '/' + key, { cache: 'no-store', keepalive: !!keepalive });
+    if (!res.ok) throw new Error('hit ' + res.status);
+    return Number((await res.json()).value);
+  }
+  async function get(key) {
+    const res = await fetch(BASE + '/get/' + NS + '/' + key, { cache: 'no-store' });
+    if (res.status === 404) return 0;   // 카운터가 아직 만들어지지 않음 = 0
+    if (!res.ok) throw new Error('get ' + res.status);
+    return Number((await res.json()).value);
+  }
+
+  async function init() {
+    try { state.visits = await hit('visits'); }
+    catch (e) {
+      try { state.visits = await get('visits'); } catch (e2) { state.visits = null; }
+    }
+    render();
+    try { state.downloads = await get('downloads'); } catch (e) { state.downloads = null; }
+    render();
+  }
+
+  // ⚙️ 관리자 페이지에서 조회수·다운로드 수를 읽어 갈 수 있게 열어 둔다
+  window.__cherryStats = async function () {
+    const out = { visits: null, downloads: null };
+    try { out.visits = await get('visits'); } catch (e) {}
+    try { out.downloads = await get('downloads'); } catch (e) {}
+    return out;
+  };
+
+  // 💬 오픈채팅방 링크를 눌러도 다운로드 수를 올릴 수 있게 밖으로 내어 둔다
+  window.__cherryCountDownload = function () {
+    hit('downloads', true).then(v => { state.downloads = v; render(); }).catch(() => {});
+  };
+
+  if (badge) badge.title = '페이지를 열면 조회수 +1 · 테마 파일은 오픈채팅에서 받을 수 있어요';
+  init();
+})();
+
+// 💬 총총체리 오픈채팅방에서 테마 받기 — 클릭하면 다운로드 수만 +1 집계 (파일 직접 배포 없음)
+(function () {
+  const links = document.querySelectorAll('a.theme-share');
+  if (!links.length) return;
+  links.forEach(function (a) {
+    a.addEventListener('click', function () {
+      if (typeof window.__cherryCountDownload === 'function') window.__cherryCountDownload();
+    });
+  });
+})();
+</script>
+
+<script>
+/* ⚙️ 관리자 페이지 — 비밀번호(ADMIN_PIN)를 맞히면 조회수·다운로드 수를 보여 준다 */
+(function () {
+  const btn = document.getElementById('adminBtn');
+  const modal = document.getElementById('adminModal');
+  const closeBtn = document.getElementById('adminClose');
+  const backdrop = document.getElementById('adminBackdrop');
+  const pin = document.getElementById('adminPin');
+  const go = document.getElementById('adminGo');
+  const msg = document.getElementById('adminMsg');
+  const stats = document.getElementById('adminStats');
+  const visitsEl = document.getElementById('adminVisits');
+  const downloadsEl = document.getElementById('adminDownloads');
+  if (!btn || !modal) return;
+  let lastFocus = null;
+
+  function fmt(n) { return (n === null || n === undefined) ? '-' : Number(n).toLocaleString('ko-KR'); }
+
+  function open() {
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add('modal-open');
+    pin.value = '';
+    msg.textContent = '';
+    stats.hidden = true;
+    visitsEl.textContent = '-';
+    downloadsEl.textContent = '-';
+    setTimeout(() => pin.focus(), 60);
+  }
+  function close() {
+    modal.hidden = true;
+    document.body.classList.remove('modal-open');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  async function submit() {
+    if (pin.value.trim() !== ADMIN_PIN) {
+      stats.hidden = true;
+      msg.textContent = '비밀번호가 맞지 않아요.';
+      pin.select();
+      return;
+    }
+    msg.textContent = '불러오는 중…';
+    go.disabled = true;
+    try {
+      const data = (typeof window.__cherryStats === 'function') ? await window.__cherryStats() : { visits: null, downloads: null };
+      visitsEl.textContent = fmt(data.visits);
+      downloadsEl.textContent = fmt(data.downloads);
+      stats.hidden = false;
+      msg.textContent = '';
+    } catch (e) {
+      msg.textContent = '숫자를 불러오지 못했어요. 잠시 뒤 다시 해 주세요.';
+    } finally {
+      go.disabled = false;
+    }
+  }
+
+  btn.addEventListener('click', open);
+  closeBtn.addEventListener('click', close);
+  backdrop.addEventListener('click', close);
+  go.addEventListener('click', submit);
+  pin.addEventListener('keydown', (e) => { if (e.key === 'Enter') submit(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal.hidden) close();
+  });
+})();
+
+/* 🍒 홍보 카드 4장 크게 보기 · 폰트 선택에 따라 카드 세트 교체 */
+(function () {
+  const grid = document.getElementById('promoGrid');
+  const modal = document.getElementById('promoModal');
+  if (!grid || !modal) return;
+  const titleEl = document.getElementById('promoTitle');
+  const big = document.getElementById('promoBig');
+  const countEl = document.getElementById('promoCount');
+  const prev = document.getElementById('promoPrev');
+  const next = document.getElementById('promoNext');
+  const closeBtn = document.getElementById('promoClose');
+  const backdrop = document.getElementById('promoBackdrop');
+  const items = Array.from(grid.querySelectorAll('.promo-item'));
+  const imgs = items.map(el => el.querySelector('img'));
+  // 폰트별 홍보 카드 4장 세트
+  const SETS = {
+    cherry: {
+      title: '🍒 총총체리체 홍보 카드', name: '총총체리체',
+      srcs: ['/promo-1.webp', '/promo-2.webp', '/promo-3.webp', '/promo-4.webp']
+    },
+    bubble: {
+      title: '🫧 총총체리버블체 홍보 카드', name: '총총체리버블체',
+      srcs: ['/bubble-promo-1.webp', '/bubble-promo-2.webp', '/bubble-promo-3.webp', '/bubble-promo-4.webp']
+    }
+  };
+  let srcs = SETS.cherry.srcs.slice();
+  let alts = srcs.map((s, i) => SETS.cherry.name + ' 홍보 카드 ' + (i + 1));
+  let idx = 0, lastFocus = null;
+
+  // 폰트 선택에 맞춰 홍보 카드 4장·제목·모달 세트를 바꿈 (cherry | bubble)
+  function applySet(key) {
+    const name = SETS[key] ? key : 'cherry';
+    const s = SETS[name];
+    srcs = s.srcs.slice();
+    alts = srcs.map((src, i) => s.name + ' 홍보 카드 ' + (i + 1));
+    imgs.forEach((img, i) => {
+      img.src = srcs[i];
+      img.alt = alts[i];
+    });
+    if (titleEl) titleEl.textContent = s.title;
+    if (!modal.hidden) show(idx);
+  }
+  window.__setPromoSet = applySet;
+
+  function show(i) {
+    idx = (i + srcs.length) % srcs.length;
+    big.src = srcs[idx];
+    big.alt = alts[idx] + ' 크게 보기';
+    countEl.textContent = (idx + 1) + ' / ' + srcs.length;
+  }
+  function open(i) {
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add('modal-open');
+    show(i);
+    closeBtn.focus();
+  }
+  function close() {
+    modal.hidden = true;
+    document.body.classList.remove('modal-open');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  items.forEach((el, i) => el.addEventListener('click', () => open(i)));
+  prev.addEventListener('click', () => show(idx - 1));
+  next.addEventListener('click', () => show(idx + 1));
+  closeBtn.addEventListener('click', close);
+  backdrop.addEventListener('click', close);
+  document.addEventListener('keydown', (e) => {
+    if (modal.hidden) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(idx - 1);
+    if (e.key === 'ArrowRight') show(idx + 1);
+  });
+})();
+</script>
+
+<script>
+/* ── 비밀번호 잠금 해제: PBKDF2-SHA256 + AES-GCM 복호화 후 FontFace 등록 ── */
+(function () {
+  const lockScreen = document.getElementById('lockScreen');
+  const lockForm = document.getElementById('lockForm');
+  const lockInput = document.getElementById('lockInput');
+  const lockBtn = document.getElementById('lockBtn');
+  const lockMsg = document.getElementById('lockMsg');
+  const ITER = 200000;
+  let busy = false;
+
+  function setMsg(text, ok) {
+    lockMsg.textContent = text || '';
+    lockMsg.classList.toggle('ok', !!ok);
+  }
+
+  async function decryptFont(password, url) {
+    const res = await fetch(url || '/chongchong11172.enc?v=5', { cache: 'no-store' });
+    if (!res.ok) throw new Error('font-file-missing');
+    const blob = new Uint8Array(await res.arrayBuffer());
+    if (blob.length < 40 || String.fromCharCode.apply(null, blob.slice(0, 5)) !== 'CHEN1') {
+      throw new Error('bad-format');
+    }
+    const salt = blob.slice(5, 21);
+    const iv = blob.slice(21, 33);
+    const data = blob.slice(33);
+    const enc = new TextEncoder();
+    const baseKey = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey(
+      { name: 'PBKDF2', salt: salt, iterations: ITER, hash: 'SHA-256' },
+      baseKey, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    // 암호화할 때 추가 인증 데이터(AAD)로 'chongchong'을 함께 넣었으므로 여기서도 같이 넘깁니다.
+    return await crypto.subtle.decrypt(
+      { name: 'AES-GCM', iv: iv, additionalData: enc.encode('chongchong') }, key, data);
+  }
+
+  let savedPw = null;
+  let bubblePromise = null;
+
+  // 🫧 총총체리버블체: 처음 누를 때(또는 잠금 해제 직후 백그라운드로) 복호화
+  function loadBubble() {
+    if (window.fontBubbleReady) return Promise.resolve(true);
+    if (bubblePromise) return bubblePromise;
+    bubblePromise = (async () => {
+      const buf = await decryptFont(savedPw, '/chongchongbubble.enc?v=1');
+      const face = new FontFace('ChongchongBubble11172', buf);
+      await face.load();
+      document.fonts.add(face);
+      window.fontBubbleReady = true;
+      return true;
+    })().catch(err => { bubblePromise = null; throw err; });
+    return bubblePromise;
+  }
+  window.__loadBubbleFont = loadBubble;
+
+  // 🌑 그림자체: 처음 누를 때 복호화 (파일이 아직 없으면 버튼 자체가 숨겨져 있음)
+  let shadowPromise = null;
+  function loadShadow() {
+    if (window.fontShadowReady) return Promise.resolve(true);
+    if (shadowPromise) return shadowPromise;
+    shadowPromise = (async () => {
+      const buf = await decryptFont(savedPw, '/chongchongshadow.enc?v=1');
+      const face = new FontFace('ChongchongShadow11172', buf);
+      await face.load();
+      document.fonts.add(face);
+      window.fontShadowReady = true;
+      return true;
+    })().catch(err => { shadowPromise = null; throw err; });
+    return shadowPromise;
+  }
+  window.__loadShadowFont = loadShadow;
+
+  // 그림자체 암호화 파일이 서버에 올라와 있을 때만 세 번째 버튼을 보여 준다
+  function revealShadowButton() {
+    const btn = document.querySelector('#fontSwitch [data-fam="ChongchongShadow11172"]');
+    if (!btn || !btn.hidden) return;
+    fetch('/chongchongshadow.enc?v=1', { method: 'HEAD', cache: 'no-store' })
+      .then(r => { if (r.ok) btn.hidden = false; })
+      .catch(() => {});
+  }
+
+  async function unlock(password) {
+    const buf = await decryptFont(password, '/chongchong11172.enc?v=6');
+    const face = new FontFace('ChongchongCherry11172', buf);
+    await face.load();
+    document.fonts.add(face);
+    window.font11172Ready = true;
+    savedPw = password;
+    loadBubble().catch(() => {});   // 화면은 먼저 열고, 버블체는 뒤에서 조용히 준비
+    revealShadowButton();
+  }
+
+  lockForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (busy) return;
+    const pw = lockInput.value.trim();
+    if (!pw) { setMsg('비밀번호를 입력해 주세요'); lockInput.focus(); return; }
+    busy = true;
+    lockBtn.disabled = true;
+    setMsg('폰트 여는 중… (잠깐 걸려요)', true);
+    try {
+      await unlock(pw);
+      setMsg('열렸어요 ✨', true);
+      document.body.classList.remove('locked');
+      lockScreen.classList.add('hidden');
+      if (typeof updateStatus === 'function') updateStatus();
+      if (typeof renderPreview === 'function') renderPreview();
+    } catch (err) {
+      setMsg('비밀번호가 틀렸어요');
+      lockInput.value = '';
+      lockInput.focus();
+      lockInput.select();
+    } finally {
+      busy = false;
+      lockBtn.disabled = false;
+    }
+  });
+
+  lockInput.focus();
+})();
+</script>
+</body>
+</html>
