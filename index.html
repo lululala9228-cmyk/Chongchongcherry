@@ -743,7 +743,7 @@
   </section>
 
   <section class="panel font-panel" id="panelFont" role="tabpanel" aria-labelledby="tabFont">
-  <!-- 1) 폰트 선택 (총총체리체 / 총총체리버블체) -->
+  <!-- 1) 폰트 선택 (총총체리체 / 총총체리버블체 / 총총체리그림자체) -->
   <div class="card font-switch-card">
     <div class="seg-label"><span>폰트 선택</span><span>세 가지 손글씨</span></div>
     <div class="font-switch" id="fontSwitch" role="group" aria-label="폰트 선택">
@@ -993,7 +993,7 @@ trackRange.addEventListener('input', () => {
   trackVal.textContent = val + 'px';
 });
 
-// 🍒 폰트 전환 (총총체리체 / 총총체리버블체)
+// 🍒 폰트 전환 (총총체리체 / 총총체리버블체 / 총총체리그림자체)
 (function () {
   const wrap = document.getElementById('fontSwitch');
   if (!wrap) return;
@@ -1042,7 +1042,9 @@ trackRange.addEventListener('input', () => {
     });
     activeFont = fam;
     // 홍보 카드 4장도 고른 폰트에 맞춰 바뀐다
-    if (window.__setPromoSet) window.__setPromoSet(fam === 'ChongchongBubble11172' ? 'bubble' : 'cherry');
+    if (window.__setPromoSet) window.__setPromoSet(
+      fam === 'ChongchongBubble11172' ? 'bubble' :
+      fam === 'ChongchongShadow11172' ? 'shadow' : 'cherry');
     const stack = `'${fam}', 'Pretendard', sans-serif`;
     editor.style.fontFamily = stack;
     renderOut.style.fontFamily = stack;
@@ -1525,6 +1527,10 @@ renderPreview();
     bubble: {
       title: '🫧 총총체리버블체 홍보 카드', name: '총총체리버블체',
       srcs: ['./bubble-promo-1.webp', './bubble-promo-2.webp', './bubble-promo-3.webp', './bubble-promo-4.webp']
+    },
+    shadow: {
+      title: '🌑 총총체리그림자체 홍보 카드', name: '총총체리그림자체',
+      srcs: ['./shadow-promo-1.webp', './shadow-promo-2.webp', './shadow-promo-3.webp', './shadow-promo-4.webp']
     }
   };
   let srcs = SETS.cherry.srcs.slice();
