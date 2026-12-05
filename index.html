@@ -1926,7 +1926,7 @@ renderPreview();
     if (window.fontHeartReady) return Promise.resolve(true);
     if (heartPromise) return heartPromise;
     heartPromise = (async () => {
-      const buf = await decryptFont(savedPw, './chongchongheart.enc?v=1');
+      const buf = await decryptFont(savedPw, './chongchongheart.enc?v=2');
       const face = new FontFace('ChongchongHeart11172', buf);
       await face.load();
       document.fonts.add(face);
