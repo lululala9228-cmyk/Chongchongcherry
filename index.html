@@ -546,14 +546,61 @@
   body.theme-dark .theme-chat { background: #2B2617; border-color: #574C22; color: #F2E4A9; }
   .theme-hint { margin: 12px 0 0; font-size: 12px; line-height: 1.6; color: var(--muted); text-align: center; }
 
+  /* ---------- 📱 홈 화면 카톡 아이콘 ---------- */
+  .home-icon {
+    display: flex; align-items: center; gap: 12px;
+    margin-top: 12px; padding: 11px 12px; border-radius: 14px;
+    border: 1px solid var(--border); background: rgba(255,255,255,.6);
+  }
+  body.theme-dark .home-icon { background: rgba(255,255,255,.045); }
+  .home-icon img {
+    flex: 0 0 auto; width: 62px; height: 62px; border-radius: 15px; display: block;
+    border: 1px solid rgba(120,60,70,.08); box-shadow: 0 3px 9px rgba(90,35,45,.14);
+  }
+  .home-icon-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .home-icon-txt b { font-size: 13px; font-weight: 700; letter-spacing: -0.01em; }
+  .home-icon-txt span { font-size: 11.5px; line-height: 1.45; color: var(--muted); word-break: keep-all; }
+  .home-icon-save {
+    flex: 0 0 auto; padding: 9px 13px; border-radius: 999px; text-decoration: none;
+    border: 1px solid #F0B8C5; background: #FDEFF3; color: #B02A48;
+    font-size: 12px; font-weight: 700; white-space: nowrap;
+  }
+  body.theme-dark .home-icon-save { background: #3A2229; border-color: #A7556A; color: #FFB2C0; }
+  .home-icon-save:active { transform: scale(.97); }
+  /* 아이콘 4종 모음 */
+  .icon-gallery { padding: 15px 14px 14px; }
+  .icon-head h2 { margin: 0 0 4px; font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .icon-head h2 .icon-count { font-size: 11px; font-weight: 700; color: #E8395F; background: #FDE9EC; padding: 2px 8px; border-radius: 999px; }
+  body.theme-dark .icon-head h2 .icon-count { background: #3A2229; color: #FF9FB0; }
+  .icon-head p { margin: 0; font-size: 11.5px; line-height: 1.5; color: var(--muted); }
+  .icon-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 12px; }
+  .icon-item {
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
+    padding: 11px 8px 10px; border-radius: 14px; text-decoration: none;
+    border: 1.5px solid var(--border); background: var(--bg); color: var(--ink);
+    transition: border-color .12s ease, background .12s ease, transform .12s ease;
+  }
+  .icon-item:active { transform: scale(.985); }
+  .icon-item img { width: 82px; height: 82px; border-radius: 19px; display: block; box-shadow: 0 4px 11px rgba(90,35,45,.15); }
+  .icon-item .icon-name { font-size: 12px; font-weight: 700; margin-top: 2px; }
+  .icon-item .icon-dl { font-size: 11px; font-weight: 700; color: #B02A48; }
+  body.theme-dark .icon-item .icon-dl { color: #FFB2C0; }
+  .icon-item.on { border-color: #E8899C; background: #FDEFF3; }
+  body.theme-dark .icon-item.on { border-color: #A7556A; background: #3A2229; }
+  .icon-hint { margin: 12px 0 0; font-size: 11.5px; line-height: 1.65; color: var(--muted); }
+  .icon-hint b { color: var(--ink); }
+  @media (min-width: 760px) {
+    .icon-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+
   /* ---------- 다운로드 창(모달) ---------- */
   body.modal-open { overflow: hidden; }
-  #themeModal, #peachModal {
+  #themeModal, #peachModal, #nbGrayModal, #nbYellowModal {
     position: fixed; inset: 0; z-index: 9000;
     display: flex; align-items: center; justify-content: center;
     padding: calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));
   }
-  #themeModal[hidden], #peachModal[hidden] { display: none; }
+  #themeModal[hidden], #peachModal[hidden], #nbGrayModal[hidden], #nbYellowModal[hidden] { display: none; }
   .modal-backdrop { position: absolute; inset: 0; background: rgba(26,16,19,0.55); }
   .modal-card {
     position: relative; width: 100%; max-width: 420px; max-height: 92vh;
@@ -644,10 +691,12 @@
   <section class="panel theme-panel" id="panelTheme" role="tabpanel" aria-labelledby="tabTheme" hidden>
   <!-- 🍒🍑 테마 선택 (폰트 탭의 폰트 선택처럼 맨 위에 띄운 목록) -->
   <div class="card font-switch-card theme-switch-card">
-    <div class="seg-label"><span>테마 선택</span><span>두 가지 카톡 테마</span></div>
+    <div class="seg-label"><span>테마 선택</span><span>네 가지 카톡 테마</span></div>
     <div class="font-switch" id="themeSwitch" role="group" aria-label="카톡 테마 선택">
       <button type="button" class="font-switch-btn active" data-theme-card="cherry" aria-pressed="true">🍒 총총체리</button>
       <button type="button" class="font-switch-btn" data-theme-card="peach" aria-pressed="false">🍑 피치베리</button>
+      <button type="button" class="font-switch-btn" data-theme-card="nbGray" aria-pressed="false">📓 공책 연회색</button>
+      <button type="button" class="font-switch-btn" data-theme-card="nbYellow" aria-pressed="false">📒 공책 연노랑</button>
     </div>
   </div>
 
@@ -682,6 +731,14 @@
     <button type="button" class="theme-open" id="themeOpenBtn">🖼 세 장 한 번에 보기 (전체 미리보기)</button>
     <a class="theme-share" href="https://open.kakao.com/o/sRpQwQZi" target="_blank" rel="noopener noreferrer">💬 총총체리 오픈채팅방에서 테마 받기</a>
     <p class="theme-hint"><b>‹ ›</b> 버튼이나 <b>좌우로 쓸어 넘기기</b>로 한 장씩 볼 수 있어요. <b>💬 총총체리 오픈채팅방에서 테마 받기</b>를 누르면 오픈채팅방에서 테마 파일을 받을 수 있어요.</p>
+    <div class="home-icon">
+      <img src="./icon-home-cherry.webp" alt="총총체리 홈 화면 카톡 아이콘" width="320" height="320" loading="lazy">
+      <div class="home-icon-txt">
+        <b>홈 화면 카톡 아이콘</b>
+        <span>아이폰 <b>단축어 → 앱 열기</b>로 홈 화면에 추가 · 1024×1024 PNG</span>
+      </div>
+      <a class="home-icon-save" href="./icon-home-cherry.png" download="카톡아이콘-총총체리.png">PNG 저장</a>
+    </div>
   </div>
 
   <!-- 🍑 피치베리 테마 -->
@@ -716,6 +773,129 @@
     <button type="button" class="theme-open" id="peachOpenBtn">🖼 세 장 한 번에 보기 (전체 미리보기)</button>
     <a class="theme-share" href="https://open.kakao.com/o/sRpQwQZi" target="_blank" rel="noopener noreferrer">💬 총총체리 오픈채팅방에서 테마 받기</a>
     <p class="theme-hint"><b>‹ ›</b> 버튼이나 <b>좌우로 쓸어 넘기기</b>로 한 장씩 볼 수 있어요. <b>💬 총총체리 오픈채팅방에서 테마 받기</b>를 누르면 오픈채팅방에서 테마 파일을 받을 수 있어요.</p>
+    <div class="home-icon">
+      <img src="./icon-home-peach.webp" alt="피치베리 홈 화면 카톡 아이콘" width="320" height="320" loading="lazy">
+      <div class="home-icon-txt">
+        <b>홈 화면 카톡 아이콘</b>
+        <span>아이폰 <b>단축어 → 앱 열기</b>로 홈 화면에 추가 · 1024×1024 PNG</span>
+      </div>
+      <a class="home-icon-save" href="./icon-home-peach.png" download="카톡아이콘-피치베리.png">PNG 저장</a>
+    </div>
+  </div>
+
+  <!-- 📓 공책 줄눈 · 연회색 테마 -->
+  <div class="card theme-hero" id="themeCardNbGray" hidden>
+    <div class="theme-head">
+      <div class="theme-eyebrow">KAKAOTALK THEME</div>
+      <h2>📓 공책 연회색 카톡 테마 <span class="theme-ver">v1.0</span></h2>
+      <p>가로줄 노트 위에 손글씨 · 선 없는 말풍선 · 손그림 아이콘. 연회색 종이 배경으로 눈이 편한 테마예요.</p>
+    </div>
+    <div class="theme-slider" id="nbGraySlider" role="region" aria-roledescription="carousel" aria-label="공책 연회색 카톡 테마 미리보기 3장">
+      <div class="theme-viewport" id="nbGrayViewport">
+        <div class="theme-slides" id="nbGraySlides">
+          <figure class="theme-slide" data-ratio="1038 / 2246" data-label="1. 친구 목록 · 하단 탭">
+            <img src="./notebook-gray-1.webp" alt="공책 연회색 테마 친구 목록 화면" width="1038" height="2246" draggable="false">
+          </figure>
+          <figure class="theme-slide" data-ratio="1038 / 2246" data-label="2. 채팅방 · 선 없는 말풍선">
+            <img src="./notebook-gray-2.webp" alt="공책 연회색 테마 채팅방 말풍선 화면" width="1038" height="2246" loading="lazy" draggable="false">
+          </figure>
+          <figure class="theme-slide" data-ratio="1038 / 2246" data-label="3. 암호 잠금화면 · 손그림 키패드">
+            <img src="./notebook-gray-3.webp" alt="공책 연회색 테마 암호 잠금화면" width="1038" height="2246" loading="lazy" draggable="false">
+          </figure>
+        </div>
+        <button type="button" class="slider-arrow prev" id="nbGrayPrev" aria-label="이전 이미지">‹</button>
+        <button type="button" class="slider-arrow next" id="nbGrayNext" aria-label="다음 이미지">›</button>
+      </div>
+      <div class="slider-bar">
+        <span class="slider-dots" id="nbGrayDots"></span>
+        <span class="slider-count" id="nbGrayCount">1 / 3</span>
+      </div>
+      <p class="slider-caption" id="nbGrayCaption">1. 친구 목록 · 하단 탭</p>
+    </div>
+    <button type="button" class="theme-open" id="nbGrayOpenBtn">🖼 세 장 한 번에 보기 (전체 미리보기)</button>
+    <a class="theme-share" href="https://open.kakao.com/o/sRpQwQZi" target="_blank" rel="noopener noreferrer">💬 총총체리 오픈채팅방에서 테마 받기</a>
+    <p class="theme-hint"><b>‹ ›</b> 버튼이나 <b>좌우로 쓸어 넘기기</b>로 한 장씩 볼 수 있어요. <b>💬 총총체리 오픈채팅방에서 테마 받기</b>를 누르면 오픈채팅방에서 테마 파일을 받을 수 있어요.</p>
+    <div class="home-icon">
+      <img src="./icon-home-notebook-gray.webp" alt="공책 연회색 홈 화면 카톡 아이콘" width="320" height="320" loading="lazy">
+      <div class="home-icon-txt">
+        <b>홈 화면 카톡 아이콘</b>
+        <span>아이폰 <b>단축어 → 앱 열기</b>로 홈 화면에 추가 · 1024×1024 PNG</span>
+      </div>
+      <a class="home-icon-save" href="./icon-home-notebook-gray.png" download="카톡아이콘-공책회색.png">PNG 저장</a>
+    </div>
+  </div>
+
+  <!-- 📒 공책 줄눈 · 연노랑 테마 -->
+  <div class="card theme-hero" id="themeCardNbYellow" hidden>
+    <div class="theme-head">
+      <div class="theme-eyebrow">KAKAOTALK THEME</div>
+      <h2>📒 공책 연노랑 카톡 테마 <span class="theme-ver">v1.0</span></h2>
+      <p>미색 노트 위에 손글씨 · 선 없는 말풍선 · 손그림 아이콘. 연노랑 종이 배경의 따뜻한 테마예요.</p>
+    </div>
+    <div class="theme-slider" id="nbYellowSlider" role="region" aria-roledescription="carousel" aria-label="공책 연노랑 카톡 테마 미리보기 3장">
+      <div class="theme-viewport" id="nbYellowViewport">
+        <div class="theme-slides" id="nbYellowSlides">
+          <figure class="theme-slide" data-ratio="1038 / 2246" data-label="1. 친구 목록 · 하단 탭">
+            <img src="./notebook-yellow-1.webp" alt="공책 연노랑 테마 친구 목록 화면" width="1038" height="2246" draggable="false">
+          </figure>
+          <figure class="theme-slide" data-ratio="1038 / 2246" data-label="2. 채팅방 · 선 없는 말풍선">
+            <img src="./notebook-yellow-2.webp" alt="공책 연노랑 테마 채팅방 말풍선 화면" width="1038" height="2246" loading="lazy" draggable="false">
+          </figure>
+          <figure class="theme-slide" data-ratio="1038 / 2246" data-label="3. 암호 잠금화면 · 손그림 키패드">
+            <img src="./notebook-yellow-3.webp" alt="공책 연노랑 테마 암호 잠금화면" width="1038" height="2246" loading="lazy" draggable="false">
+          </figure>
+        </div>
+        <button type="button" class="slider-arrow prev" id="nbYellowPrev" aria-label="이전 이미지">‹</button>
+        <button type="button" class="slider-arrow next" id="nbYellowNext" aria-label="다음 이미지">›</button>
+      </div>
+      <div class="slider-bar">
+        <span class="slider-dots" id="nbYellowDots"></span>
+        <span class="slider-count" id="nbYellowCount">1 / 3</span>
+      </div>
+      <p class="slider-caption" id="nbYellowCaption">1. 친구 목록 · 하단 탭</p>
+    </div>
+    <button type="button" class="theme-open" id="nbYellowOpenBtn">🖼 세 장 한 번에 보기 (전체 미리보기)</button>
+    <a class="theme-share" href="https://open.kakao.com/o/sRpQwQZi" target="_blank" rel="noopener noreferrer">💬 총총체리 오픈채팅방에서 테마 받기</a>
+    <p class="theme-hint"><b>‹ ›</b> 버튼이나 <b>좌우로 쓸어 넘기기</b>로 한 장씩 볼 수 있어요. <b>💬 총총체리 오픈채팅방에서 테마 받기</b>를 누르면 오픈채팅방에서 테마 파일을 받을 수 있어요.</p>
+    <div class="home-icon">
+      <img src="./icon-home-notebook-yellow.webp" alt="공책 연노랑 홈 화면 카톡 아이콘" width="320" height="320" loading="lazy">
+      <div class="home-icon-txt">
+        <b>홈 화면 카톡 아이콘</b>
+        <span>아이폰 <b>단축어 → 앱 열기</b>로 홈 화면에 추가 · 1024×1024 PNG</span>
+      </div>
+      <a class="home-icon-save" href="./icon-home-notebook-yellow.png" download="카톡아이콘-공책노랑.png">PNG 저장</a>
+    </div>
+  </div>
+
+  <!-- 📱 홈 화면 카톡 아이콘 4종 -->
+  <div class="card icon-gallery" id="iconGallery">
+    <div class="icon-head">
+      <h2>📱 홈 화면 카톡 아이콘 <span class="icon-count">4종</span></h2>
+      <p>테마마다 다른 1024×1024 PNG · 아이폰 단축어로 홈 화면 아이콘을 바꿔요</p>
+    </div>
+    <div class="icon-grid">
+      <a class="icon-item" data-icon="cherry" href="./icon-home-cherry.png" download="카톡아이콘-총총체리.png">
+        <img src="./icon-home-cherry.webp" alt="총총체리 카톡 아이콘" width="320" height="320" loading="lazy">
+        <span class="icon-name">🍒 총총체리</span>
+        <span class="icon-dl">PNG 저장</span>
+      </a>
+      <a class="icon-item" data-icon="peach" href="./icon-home-peach.png" download="카톡아이콘-피치베리.png">
+        <img src="./icon-home-peach.webp" alt="피치베리 카톡 아이콘" width="320" height="320" loading="lazy">
+        <span class="icon-name">🍑 피치베리</span>
+        <span class="icon-dl">PNG 저장</span>
+      </a>
+      <a class="icon-item" data-icon="nbGray" href="./icon-home-notebook-gray.png" download="카톡아이콘-공책회색.png">
+        <img src="./icon-home-notebook-gray.webp" alt="공책 연회색 카톡 아이콘" width="320" height="320" loading="lazy">
+        <span class="icon-name">📓 공책 연회색</span>
+        <span class="icon-dl">PNG 저장</span>
+      </a>
+      <a class="icon-item" data-icon="nbYellow" href="./icon-home-notebook-yellow.png" download="카톡아이콘-공책노랑.png">
+        <img src="./icon-home-notebook-yellow.webp" alt="공책 연노랑 카톡 아이콘" width="320" height="320" loading="lazy">
+        <span class="icon-name">📒 공책 연노랑</span>
+        <span class="icon-dl">PNG 저장</span>
+      </a>
+    </div>
+    <p class="icon-hint">📱 <b>아이폰</b> 단축어 앱 → <b>새 단축어</b> → <b>앱 열기</b>(카카오톡) → <b>홈 화면에 추가</b>에서 위 아이콘을 고르면 홈 화면 아이콘이 바뀌어요. 저장이 안 되면 이미지를 길게 눌러 <b>사진에 저장</b>해 주세요.</p>
   </div>
 
   <div id="themeModal" hidden role="dialog" aria-modal="true" aria-labelledby="themeModalTitle">
@@ -747,6 +927,41 @@
       <div class="file-row">
         <span class="file-name">피치베리-카톡테마.ktheme</span>
         <span class="file-size">1.4MB</span>
+      </div>
+      <a class="theme-share" href="https://open.kakao.com/o/sRpQwQZi" target="_blank" rel="noopener noreferrer">💬 총총체리 오픈채팅방에서 테마 받기</a>
+      <p class="modal-hint">아이폰: 오픈채팅방에서 받은 테마 파일을 눌러 <b>카카오톡으로 열기</b>를 고르면 테마가 추가돼요. (카카오톡 &gt; 더보기 &gt; 테마에서 적용)</p>
+      <p class="modal-copy">© 총총체리 · 본 폰트 및 테마의 저작권은 총총체리에게 있으며, 무단 복제·재배포·2차 공유를 금지합니다.<br>※ 본 사이트는 정식 출시 전 테스트 공간이며, 완성본 판매가 시작되는 순간 잠깁니다.</p>
+    </div>
+  </div>
+  <div id="nbGrayModal" hidden role="dialog" aria-modal="true" aria-labelledby="nbGrayModalTitle">
+    <div class="modal-backdrop" id="nbGrayModalBackdrop"></div>
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="nbGrayModalClose" aria-label="닫기">✕</button>
+      <h3 id="nbGrayModalTitle">📓 공책 연회색 카톡 테마 <span class="theme-ver">v1.0</span></h3>
+      <div class="modal-preview">
+        <img src="./notebook-gray-preview.webp" alt="공책 연회색 카톡 테마 미리보기 세 장" width="1560" height="1158">
+      </div>
+      <div class="file-row">
+        <span class="file-name">공책줄눈-연한회색-카톡테마.ktheme</span>
+        <span class="file-size">0.8MB</span>
+      </div>
+      <a class="theme-share" href="https://open.kakao.com/o/sRpQwQZi" target="_blank" rel="noopener noreferrer">💬 총총체리 오픈채팅방에서 테마 받기</a>
+      <p class="modal-hint">아이폰: 오픈채팅방에서 받은 테마 파일을 눌러 <b>카카오톡으로 열기</b>를 고르면 테마가 추가돼요. (카카오톡 &gt; 더보기 &gt; 테마에서 적용)</p>
+      <p class="modal-copy">© 총총체리 · 본 폰트 및 테마의 저작권은 총총체리에게 있으며, 무단 복제·재배포·2차 공유를 금지합니다.<br>※ 본 사이트는 정식 출시 전 테스트 공간이며, 완성본 판매가 시작되는 순간 잠깁니다.</p>
+    </div>
+  </div>
+
+  <div id="nbYellowModal" hidden role="dialog" aria-modal="true" aria-labelledby="nbYellowModalTitle">
+    <div class="modal-backdrop" id="nbYellowModalBackdrop"></div>
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="nbYellowModalClose" aria-label="닫기">✕</button>
+      <h3 id="nbYellowModalTitle">📒 공책 연노랑 카톡 테마 <span class="theme-ver">v1.0</span></h3>
+      <div class="modal-preview">
+        <img src="./notebook-yellow-preview.webp" alt="공책 연노랑 카톡 테마 미리보기 세 장" width="1560" height="1158">
+      </div>
+      <div class="file-row">
+        <span class="file-name">공책줄눈-연한노랑-카톡테마.ktheme</span>
+        <span class="file-size">0.8MB</span>
       </div>
       <a class="theme-share" href="https://open.kakao.com/o/sRpQwQZi" target="_blank" rel="noopener noreferrer">💬 총총체리 오픈채팅방에서 테마 받기</a>
       <p class="modal-hint">아이폰: 오픈채팅방에서 받은 테마 파일을 눌러 <b>카카오톡으로 열기</b>를 고르면 테마가 추가돼요. (카카오톡 &gt; 더보기 &gt; 테마에서 적용)</p>
@@ -1173,7 +1388,9 @@ toggleChars.onclick = () => {
 (function () {
   [
     { id: 'themeModal', open: 'themeOpenBtn', close: 'themeModalClose', backdrop: 'themeModalBackdrop' },
-    { id: 'peachModal', open: 'peachOpenBtn', close: 'peachModalClose', backdrop: 'peachModalBackdrop' }
+    { id: 'peachModal', open: 'peachOpenBtn', close: 'peachModalClose', backdrop: 'peachModalBackdrop' },
+    { id: 'nbGrayModal', open: 'nbGrayOpenBtn', close: 'nbGrayModalClose', backdrop: 'nbGrayModalBackdrop' },
+    { id: 'nbYellowModal', open: 'nbYellowOpenBtn', close: 'nbYellowModalClose', backdrop: 'nbYellowModalBackdrop' }
   ].forEach(function (cfg) {
     const modal = document.getElementById(cfg.id);
     const openBtn = document.getElementById(cfg.open);
@@ -1314,6 +1531,8 @@ toggleChars.onclick = () => {
   }
   setupThemeSlider('theme', '총총체리');
   setupThemeSlider('peach', '피치베리');
+  setupThemeSlider('nbGray', '공책 연회색');
+  setupThemeSlider('nbYellow', '공책 연노랑');
 })();
 
 // 🍒🍑 테마 선택 목록 — 고른 테마 카드 한 장만 보이게
@@ -1322,8 +1541,11 @@ toggleChars.onclick = () => {
   if (!wrap) return;
   const cards = {
     cherry: document.getElementById('themeCardCherry'),
-    peach: document.getElementById('themeCardPeach')
+    peach: document.getElementById('themeCardPeach'),
+    nbGray: document.getElementById('themeCardNbGray'),
+    nbYellow: document.getElementById('themeCardNbYellow')
   };
+  const iconTiles = Array.from(document.querySelectorAll('.icon-item[data-icon]'));
   const btns = Array.from(wrap.querySelectorAll('[data-theme-card]'));
   function show(key) {
     btns.forEach(b => {
@@ -1334,6 +1556,7 @@ toggleChars.onclick = () => {
     Object.keys(cards).forEach(k => {
       if (cards[k]) cards[k].hidden = (k !== key);
     });
+    iconTiles.forEach(t => t.classList.toggle('on', t.dataset.icon === key));
   }
   btns.forEach(b => b.addEventListener('click', () => show(b.dataset.themeCard)));
   show('cherry');
