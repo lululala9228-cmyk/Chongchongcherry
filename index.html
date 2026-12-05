@@ -8,11 +8,11 @@
   <meta name="apple-mobile-web-app-title" content="총총체리">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <title>총총체리</title>
-  <meta name="description" content="총총체리체 · 총총체리버블체 · 총총체리그림자체 손글씨 폰트 & 크림베이지 카톡 테마">
+  <meta name="description" content="총총체리체 · 총총체리버블체 · 총총체리그림자체 · 총총체리하트체 손글씨 폰트 & 크림베이지 카톡 테마">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="총총체리">
   <meta property="og:title" content="총총체리">
-  <meta property="og:description" content="총총체리체 · 총총체리버블체 · 총총체리그림자체 손글씨 폰트 & 크림베이지 카톡 테마">
+  <meta property="og:description" content="총총체리체 · 총총체리버블체 · 총총체리그림자체 · 총총체리하트체 손글씨 폰트 & 크림베이지 카톡 테마">
   <meta property="og:image" content="https://lululala9228-cmyk.github.io/Chongchongcherry/og-image.png?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -20,7 +20,7 @@
   <meta property="og:url" content="https://lululala9228-cmyk.github.io/Chongchongcherry/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="총총체리">
-  <meta name="twitter:description" content="총총체리체 · 총총체리버블체 · 총총체리그림자체 손글씨 폰트 & 크림베이지 카톡 테마">
+  <meta name="twitter:description" content="총총체리체 · 총총체리버블체 · 총총체리그림자체 · 총총체리하트체 손글씨 폰트 & 크림베이지 카톡 테마">
   <meta name="twitter:image" content="https://lululala9228-cmyk.github.io/Chongchongcherry/og-image.png?v=2">
 <style>
   /* 손글씨 폰트는 비밀번호로 잠금 해제 후 JS에서 복호화해 등록합니다 (@font-face 없음) */
@@ -141,7 +141,8 @@
   .admin-stat b { font-size: 19px; font-weight: 800; color: #C23A57; font-variant-numeric: tabular-nums; }
   /* 폰트 전환 */
   .font-switch-card { padding: 13px 14px 14px; }
-  .font-switch { display: flex; gap: 8px; }
+  /* 폰트가 네 가지가 되어 2×2 격자로 — 좁은 화면에서도 이름이 잘리지 않는다 */
+  .font-switch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .font-switch-btn {
     flex: 1 1 0; min-height: 46px; padding: 11px 8px; border-radius: 12px;
     border: 1.5px solid var(--border); background: var(--bg); color: var(--ink);
@@ -155,7 +156,7 @@
   .font-switch-btn.loading { opacity: .7; }
   @media (max-width: 430px) {
     .font-switch { gap: 6px; }
-    .font-switch-btn { font-size: 12.5px; padding: 10px 4px; }
+    .font-switch-btn { font-size: 12.5px; padding: 10px 6px; }
   }
   /* 🍒🍑 테마 선택 (테마 탭 맨 위) — 폰트 선택과 같은 디자인 */
   .theme-hero[hidden] { display: none !important; }
@@ -755,13 +756,14 @@
   </section>
 
   <section class="panel font-panel" id="panelFont" role="tabpanel" aria-labelledby="tabFont">
-  <!-- 1) 폰트 선택 (총총체리체 / 총총체리버블체 / 총총체리그림자체) -->
+  <!-- 1) 폰트 선택 (총총체리체 / 총총체리버블체 / 총총체리그림자체 / 총총체리하트체) -->
   <div class="card font-switch-card">
-    <div class="seg-label"><span>폰트 선택</span><span>세 가지 손글씨</span></div>
+    <div class="seg-label"><span>폰트 선택</span><span>네 가지 손글씨</span></div>
     <div class="font-switch" id="fontSwitch" role="group" aria-label="폰트 선택">
       <button type="button" class="font-switch-btn active" data-fam="ChongchongCherry11172" aria-pressed="true">🍒 총총체리체</button>
       <button type="button" class="font-switch-btn" data-fam="ChongchongBubble11172" aria-pressed="false">🫧 총총체리버블체</button>
       <button type="button" class="font-switch-btn" data-fam="ChongchongShadow11172" aria-pressed="false" hidden>🌑 총총체리그림자체</button>
+      <button type="button" class="font-switch-btn" data-fam="ChongchongHeart11172" aria-pressed="false">💗 총총체리하트체</button>
     </div>
   </div>
 
@@ -905,7 +907,8 @@ let gridFont = null;
 const FONT_META = {
   ChongchongCherry11172: { label: '총총체리체 (11,297자)', short: '🍒 총총체리체', full: true },
   ChongchongBubble11172: { label: '총총체리버블체 (11,172자)', short: '🫧 총총체리버블체', full: true },
-  ChongchongShadow11172: { label: '총총체리그림자체 (11,172자)', short: '🌑 총총체리그림자체', full: true }
+  ChongchongShadow11172: { label: '총총체리그림자체 (11,172자)', short: '🌑 총총체리그림자체', full: true },
+  ChongchongHeart11172: { label: '총총체리하트체 (11,172자 + ♥♡)', short: '💗 총총체리하트체', full: true }
 };
 function fontMeta(fam) { return FONT_META[fam] || { label: fam, short: fam, full: false }; }
 function coverageSet() {
@@ -1005,7 +1008,7 @@ trackRange.addEventListener('input', () => {
   trackVal.textContent = val + 'px';
 });
 
-// 🍒 폰트 전환 (총총체리체 / 총총체리버블체 / 총총체리그림자체)
+// 🍒 폰트 전환 (총총체리체 / 총총체리버블체 / 총총체리그림자체 / 총총체리하트체)
 (function () {
   const wrap = document.getElementById('fontSwitch');
   if (!wrap) return;
@@ -1021,6 +1024,10 @@ trackRange.addEventListener('input', () => {
     ChongchongShadow11172: {
       ready: () => !!window.fontShadowReady, load: () => window.__loadShadowFont(),
       busyLabel: '🌑 여는 중…', fail: '그림자체를 열지 못했어요. 잠시 뒤 다시 눌러 주세요.'
+    },
+    ChongchongHeart11172: {
+      ready: () => !!window.fontHeartReady, load: () => window.__loadHeartFont(),
+      busyLabel: '💗 여는 중…', fail: '하트체를 열지 못했어요. 잠시 뒤 다시 눌러 주세요.'
     }
   };
 
@@ -1053,7 +1060,7 @@ trackRange.addEventListener('input', () => {
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     activeFont = fam;
-    // 홍보 카드 4장도 고른 폰트에 맞춰 바뀐다
+    // 홍보 카드 4장도 고른 폰트에 맞춰 바뀐다 (하트체 카드는 아직 없어 기본 체리 세트)
     if (window.__setPromoSet) window.__setPromoSet(
       fam === 'ChongchongBubble11172' ? 'bubble' :
       fam === 'ChongchongShadow11172' ? 'shadow' : 'cherry');
@@ -1691,6 +1698,23 @@ renderPreview();
     return shadowPromise;
   }
   window.__loadShadowFont = loadShadow;
+
+  // 💗 하트체: 처음 누를 때 복호화 (9.9MB라 잠금 해제 직후엔 미리 열지 않는다)
+  let heartPromise = null;
+  function loadHeart() {
+    if (window.fontHeartReady) return Promise.resolve(true);
+    if (heartPromise) return heartPromise;
+    heartPromise = (async () => {
+      const buf = await decryptFont(savedPw, './chongchongheart.enc?v=1');
+      const face = new FontFace('ChongchongHeart11172', buf);
+      await face.load();
+      document.fonts.add(face);
+      window.fontHeartReady = true;
+      return true;
+    })().catch(err => { heartPromise = null; throw err; });
+    return heartPromise;
+  }
+  window.__loadHeartFont = loadHeart;
 
   // 그림자체 암호화 파일이 서버에 올라와 있을 때만 세 번째 버튼을 보여 준다
   function revealShadowButton() {
