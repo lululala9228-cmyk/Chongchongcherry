@@ -582,9 +582,9 @@
   }
   .icon-item:active { transform: scale(.985); }
   .icon-item img { width: 82px; height: 82px; border-radius: 19px; display: block; box-shadow: 0 4px 11px rgba(90,35,45,.15); }
+  .home-icon img, .icon-item img, .icon-item { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  .home-icon img, .icon-item img { pointer-events: none; }
   .icon-item .icon-name { font-size: 12px; font-weight: 700; margin-top: 2px; }
-  .icon-item .icon-dl { font-size: 11px; font-weight: 700; color: #B02A48; }
-  body.theme-dark .icon-item .icon-dl { color: #FFB2C0; }
   .icon-item.on { border-color: #E8899C; background: #FDEFF3; }
   body.theme-dark .icon-item.on { border-color: #A7556A; background: #3A2229; }
   .icon-hint { margin: 12px 0 0; font-size: 11.5px; line-height: 1.65; color: var(--muted); }
@@ -685,13 +685,13 @@
 
   <nav class="cat-tabs" role="tablist" aria-label="카테고리">
     <button type="button" class="cat-tab active" id="tabFont" role="tab" aria-selected="true" aria-controls="panelFont">✍️ 폰트</button>
-    <button type="button" class="cat-tab" id="tabTheme" role="tab" aria-selected="false" aria-controls="panelTheme">🍒 테마</button>
+    <button type="button" class="cat-tab" id="tabTheme" role="tab" aria-selected="false" aria-controls="panelTheme">🍒 카카오톡 테마</button>
   </nav>
 
   <section class="panel theme-panel" id="panelTheme" role="tabpanel" aria-labelledby="tabTheme" hidden>
   <!-- 🍒🍑 테마 선택 (폰트 탭의 폰트 선택처럼 맨 위에 띄운 목록) -->
   <div class="card font-switch-card theme-switch-card">
-    <div class="seg-label"><span>테마 선택</span><span>네 가지 카톡 테마</span></div>
+    <div class="seg-label"><span>테마 선택</span><span>총총체리체를 적용한 미리보기</span></div>
     <div class="font-switch" id="themeSwitch" role="group" aria-label="카톡 테마 선택">
       <button type="button" class="font-switch-btn active" data-theme-card="cherry" aria-pressed="true">🍒 총총체리</button>
       <button type="button" class="font-switch-btn" data-theme-card="peach" aria-pressed="false">🍑 피치베리</button>
@@ -737,7 +737,6 @@
         <b>홈 화면 카톡 아이콘</b>
         <span>아이폰 <b>단축어 → 앱 열기</b>로 홈 화면에 추가</span>
       </div>
-      <a class="home-icon-save" href="./icon-home-cherry.png" download="카톡아이콘-총총체리.png">PNG 저장</a>
     </div>
   </div>
 
@@ -779,7 +778,6 @@
         <b>홈 화면 카톡 아이콘</b>
         <span>아이폰 <b>단축어 → 앱 열기</b>로 홈 화면에 추가</span>
       </div>
-      <a class="home-icon-save" href="./icon-home-peach.png" download="카톡아이콘-피치베리.png">PNG 저장</a>
     </div>
   </div>
 
@@ -821,7 +819,6 @@
         <b>홈 화면 카톡 아이콘</b>
         <span>아이폰 <b>단축어 → 앱 열기</b>로 홈 화면에 추가</span>
       </div>
-      <a class="home-icon-save" href="./icon-home-notebook-gray.png" download="카톡아이콘-공책회색.png">PNG 저장</a>
     </div>
   </div>
 
@@ -863,7 +860,6 @@
         <b>홈 화면 카톡 아이콘</b>
         <span>아이폰 <b>단축어 → 앱 열기</b>로 홈 화면에 추가</span>
       </div>
-      <a class="home-icon-save" href="./icon-home-notebook-yellow.png" download="카톡아이콘-공책노랑.png">PNG 저장</a>
     </div>
   </div>
 
@@ -871,31 +867,27 @@
   <div class="card icon-gallery" id="iconGallery">
     <div class="icon-head">
       <h2>📱 홈 화면 카톡 아이콘 <span class="icon-count">4종</span></h2>
-      <p>테마마다 다른 1024×1024 PNG · 아이폰 단축어로 홈 화면 아이콘을 바꿔요</p>
+      <p>테마마다 다른 홈 화면 아이콘 미리보기</p>
     </div>
     <div class="icon-grid">
-      <a class="icon-item" data-icon="cherry" href="./icon-home-cherry.png" download="카톡아이콘-총총체리.png">
+      <div class="icon-item" data-icon="cherry">
         <img src="./icon-home-cherry.webp" alt="총총체리 카톡 아이콘" width="320" height="320" loading="lazy">
         <span class="icon-name">🍒 총총체리</span>
-        <span class="icon-dl">PNG 저장</span>
-      </a>
-      <a class="icon-item" data-icon="peach" href="./icon-home-peach.png" download="카톡아이콘-피치베리.png">
+      </div>
+      <div class="icon-item" data-icon="peach">
         <img src="./icon-home-peach.webp" alt="피치베리 카톡 아이콘" width="320" height="320" loading="lazy">
         <span class="icon-name">🍑 피치베리</span>
-        <span class="icon-dl">PNG 저장</span>
-      </a>
-      <a class="icon-item" data-icon="nbGray" href="./icon-home-notebook-gray.png" download="카톡아이콘-공책회색.png">
+      </div>
+      <div class="icon-item" data-icon="nbGray">
         <img src="./icon-home-notebook-gray.webp" alt="공책 연회색 카톡 아이콘" width="320" height="320" loading="lazy">
         <span class="icon-name">📓 공책 연회색</span>
-        <span class="icon-dl">PNG 저장</span>
-      </a>
-      <a class="icon-item" data-icon="nbYellow" href="./icon-home-notebook-yellow.png" download="카톡아이콘-공책노랑.png">
+      </div>
+      <div class="icon-item" data-icon="nbYellow">
         <img src="./icon-home-notebook-yellow.webp" alt="공책 연노랑 카톡 아이콘" width="320" height="320" loading="lazy">
         <span class="icon-name">📒 공책 연노랑</span>
-        <span class="icon-dl">PNG 저장</span>
-      </a>
+      </div>
     </div>
-    <p class="icon-hint">📱 <b>아이폰</b> 단축어 앱 → <b>새 단축어</b> → <b>앱 열기</b>(카카오톡) → <b>홈 화면에 추가</b>에서 위 아이콘을 고르면 홈 화면 아이콘이 바뀌어요. 저장이 안 되면 이미지를 길게 눌러 <b>사진에 저장</b>해 주세요.</p>
+    <p class="icon-hint">📱 홈 화면 카톡 아이콘은 테마에 함께 들어 있는 <b>상품 이미지</b>예요. 아이콘 파일은 테마를 받은 뒤 단축어 → 앱 열기로 홈 화면에 추가할 때 함께 쓸 수 있어요.</p>
   </div>
 
   <div id="themeModal" hidden role="dialog" aria-modal="true" aria-labelledby="themeModalTitle">
@@ -1275,10 +1267,11 @@ trackRange.addEventListener('input', () => {
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     activeFont = fam;
-    // 홍보 카드 4장도 고른 폰트에 맞춰 바뀐다 (하트체 카드는 아직 없어 기본 체리 세트)
+    // 홍보 카드 4장도 고른 폰트에 맞춰 바뀐다
     if (window.__setPromoSet) window.__setPromoSet(
       fam === 'ChongchongBubble11172' ? 'bubble' :
-      fam === 'ChongchongShadow11172' ? 'shadow' : 'cherry');
+      fam === 'ChongchongShadow11172' ? 'shadow' :
+      fam === 'ChongchongHeart11172' ? 'heart' : 'cherry');
     const stack = `'${fam}', 'Pretendard', sans-serif`;
     editor.style.fontFamily = stack;
     renderOut.style.fontFamily = stack;
@@ -1796,6 +1789,10 @@ renderPreview();
     shadow: {
       title: '🌑 총총체리그림자체 홍보 카드', name: '총총체리그림자체',
       srcs: ['./shadow-promo-1.webp', './shadow-promo-2.webp', './shadow-promo-3.webp', './shadow-promo-4.webp']
+    },
+    heart: {
+      title: '💗 총총체리하트체 홍보 카드', name: '총총체리하트체',
+      srcs: ['./heart-promo-1.webp', './heart-promo-2.webp', './heart-promo-3.webp', './heart-promo-4.webp']
     }
   };
   let srcs = SETS.cherry.srcs.slice();
